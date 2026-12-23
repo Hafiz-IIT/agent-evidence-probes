@@ -1,7 +1,6 @@
-import time
 import unittest
 
-from agent_evidence_probes import Decision, Evidence, probe
+from agent_evidence_probes import Decision, Evidence, detect_conflicts, probe, support_score
 
 
 class EvidenceProbeTests(unittest.TestCase):
@@ -27,13 +26,23 @@ class EvidenceProbeTests(unittest.TestCase):
         self.assertEqual(result.decision, Decision.VERIFY)
         self.assertEqual(result.independent_count, 1)
 
-    def test_conflict_escalates(self):
+    def test_keyed_conflict_escalates(self):
         evidence = [
-            Evidence("valid", "registry", 0.99, self.now, independent_group="registry"),
-            Evidence("invalid", "inspection", 0.95, self.now, independent_group="inspection"),
+            Evidence("valid", "registry", 0.99, self.now, independent_group="registry", claim_key="document.status"),
+            Evidence("invalid", "inspection", 0.95, self.now, independent_group="inspection", claim_key="document.status"),
         ]
         result = probe(evidence, "valid", now=self.now)
         self.assertEqual(result.decision, Decision.ESCALATE)
+        self.assertEqual(len(result.conflicting_claims), 2)
+
+    def test_unrelated_unkeyed_claims_are_not_assumed_to_conflict(self):
+        evidence = [
+            Evidence("invoice-valid", "invoice", 0.99, self.now),
+            Evidence("container-sealed", "inspection", 0.99, self.now),
+        ]
+        self.assertEqual(detect_conflicts(evidence), ())
+        result = probe(evidence, "invoice-valid", now=self.now)
+        self.assertNotEqual(result.decision, Decision.ESCALATE)
 
     def test_expired_evidence_is_ignored(self):
         evidence = [
@@ -43,6 +52,27 @@ class EvidenceProbeTests(unittest.TestCase):
         result = probe(evidence, "valid", now=self.now)
         self.assertEqual(result.fresh_count, 1)
         self.assertEqual(result.decision, Decision.VERIFY)
+
+    def test_future_dated_evidence_is_not_fresh(self):
+        item = Evidence("valid", "future", 0.99, self.now + 10)
+        self.assertFalse(item.is_fresh(self.now))
+        self.assertEqual(support_score([item], "valid", self.now), 0.0)
+
+    def test_invalid_confidence_ttl_and_timestamps_are_rejected(self):
+        with self.assertRaises(ValueError):
+            Evidence("valid", "source", float("nan"), self.now)
+        with self.assertRaises(ValueError):
+            Evidence("valid", "source", 1.1, self.now)
+        with self.assertRaises(ValueError):
+            Evidence("valid", "source", 0.9, self.now, ttl_seconds=-1)
+        with self.assertRaises(ValueError):
+            Evidence("valid", "source", 0.9, float("inf"))
+
+    def test_invalid_policy_parameters_are_rejected(self):
+        with self.assertRaises(ValueError):
+            probe([], "valid", now=self.now, act_threshold=1.1)
+        with self.assertRaises(ValueError):
+            probe([], "valid", now=self.now, min_independent_sources=0)
 
 
 if __name__ == "__main__":
