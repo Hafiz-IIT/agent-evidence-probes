@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Evidence-Gated Autonomy for AI Agents</strong><br/>
-  <sub>Testing whether an agent has enough fresh, independent evidence to act.</sub>
+  <sub>Testing whether an agent has enough fresh, proposition-scoped evidence to act.</sub>
 </p>
 
 <p align="center">
@@ -17,54 +17,55 @@
 
 **When should an autonomous system trust its evidence enough to act—and when should it verify or escalate?**
 
-This lab turns that question into executable probes around **freshness, provenance, independence, conflict and evidence sufficiency**.
+This lab turns that question into executable probes around freshness, provenance labels, declared source grouping, proposition-scoped conflict detection and evidence sufficiency.
 
 ## The decision loop
 
-```
-Evidence
-   ↓
-Freshness + provenance
-   ↓
-Independence / conflict analysis
-   ↓
-Support threshold
-   ↓
-ACT ── VERIFY ── ESCALATE
-```
+    Evidence
+       ↓
+    Freshness + provenance metadata
+       ↓
+    Proposition-scoped conflict analysis
+       ↓
+    Heuristic support index
+       ↓
+    ACT ── VERIFY ── ESCALATE
 
-The key design choice is that *more evidence is not automatically better evidence*: correlated or stale sources can create false confidence.
+More evidence is not automatically better evidence. Repeated or correlated sources can create false confidence, and different statements are not necessarily contradictions unless they address the same proposition.
 
 ## Try it
 
-```bash
-python agent_evidence_probes.py
-python -m unittest discover -s tests -v
-```
+    python agent_evidence_probes.py
+    python -m unittest discover -s tests -v
 
-The repository also contains `benchmark.py`, a deterministic reference benchmark covering supported, stale, conflicting and insufficient-evidence cases.
+## What is implemented
 
-## What is actually implemented
+- Evidence records with source, timestamp, TTL and optional proposition key
+- Freshness filtering that rejects expired and future-dated evidence
+- Caller-declared independence groups
+- Conflict detection only for different values attached to the same explicit claim key
+- A saturating support heuristic that prevents duplicate evidence in one declared group from increasing the score
+- Explicit ACT / VERIFY / ESCALATE outcomes
+- Deterministic unit tests and CI
 
-- evidence objects with source/provenance metadata
-- freshness filtering
-- source-independence grouping
-- conflict detection
-- support aggregation
-- explicit ACT / VERIFY / ESCALATE outcomes
-- reproducible benchmark cases
-- automated CI
+## Interpretation and limitations
 
-## Research boundary
+This is a research prototype, not a production agent-safety mechanism.
 
-This is a **research prototype**, not a claim about production agent safety or empirical validation on deployed agents.
+- **Conflict detection is schema-dependent.** The implementation does not infer semantic contradictions from arbitrary natural-language strings. Conflicts are detected only when evidence shares an explicit claim_key.
+- **Independence is asserted, not proven.** independent_group is caller-supplied metadata. The code does not authenticate sources or establish a real provenance graph.
+- **The support score is not a probability.** Its noisy-OR-style aggregation assumes independence between declared groups; no calibration study currently supports probabilistic interpretation.
+- **The benchmark is small and synthetic.** It is a software regression fixture, not an external model evaluation or a representative safety benchmark.
+- **The decision labels are policy outputs.** They do not establish that an agent is safe to deploy or that an external action has been authorized.
 
-## Why it matters
+## Next research milestones
 
-This project is one component of a broader research direction: **making autonomous systems evidence-aware before they receive authority to act**.
+1. Add a typed proposition schema with entity, attribute, value and scope.
+2. Build a provenance graph and independently validate source lineage.
+3. Evaluate calibration before using probabilistic language for support scores.
+4. Expand beyond unit fixtures into preregistered, multi-family adversarial and out-of-distribution evaluations.
+5. Compare direct-agent, threshold, verifier-voting and consequence-aware escalation baselines.
 
-Related work: [Memory Governor](https://github.com/Hafiz-IIT/memory-governor) · [Safe RL Action Gate](https://github.com/Hafiz-IIT/safe-rl-action-gate) · [~haf.s__ OS Core](https://github.com/Hafiz-IIT/hafs-os-core)
+## Related work
 
-## Reproducibility
-
-The tests are deterministic and run in GitHub Actions. Start with `tests/` and `docs/ARCHITECTURE.md` for the implementation-level specification.
+[EXIM AI — Evidence-Gated Autonomy](https://github.com/Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy) · [Memory Governor](https://github.com/Hafiz-IIT/memory-governor) · [Safe RL Action Gate](https://github.com/Hafiz-IIT/safe-rl-action-gate) · [HAFS OS Core](https://github.com/Hafiz-IIT/hafs-os-core)
