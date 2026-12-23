@@ -88,26 +88,52 @@ def detect_conflicts(evidence: Sequence[Evidence]) -> tuple[str, ...]:
     return tuple(conflicts)
 
 
+def _grouped_support(evidence: Iterable[Evidence], now: float) -> dict[str, float]:
+    """Aggregate conservatively without letting one source mint independence.
+
+    A source that supplies conflicting independence labels is collapsed into a
+    source-specific group. Distinct sources sharing one declared group remain
+    correlated. Labels are still caller-supplied metadata, not authenticated
+    proof of independent origin.
+    """
+    by_source: dict[str, dict[str, object]] = {}
+    for item in evidence:
+        if not item.is_fresh(now):
+            continue
+        source = item.source.strip().casefold()
+        group = (item.independent_group or source).strip().casefold()
+        record = by_source.setdefault(source, {"groups": set(), "confidence": 0.0})
+        record["groups"].add(group)
+        record["confidence"] = max(
+            float(record["confidence"]),
+            _normalized_confidence(item.confidence),
+        )
+
+    best_by_group: dict[str, float] = {}
+    for source, record in by_source.items():
+        groups = record["groups"]
+        # A single source cannot count as multiple independent observations.
+        effective_group = next(iter(groups)) if len(groups) == 1 else f"ambiguous-source:{source}"
+        best_by_group[effective_group] = max(
+            best_by_group.get(effective_group, 0.0),
+            float(record["confidence"]),
+        )
+    return best_by_group
+
+
 def support_score(evidence: Iterable[Evidence], target_claim: str, now: float | None = None) -> float:
     """Return a heuristic support index, not a calibrated probability.
 
     The noisy-OR-style aggregation assumes declared independence between
-    groups. The caller-supplied group labels are not independently verified.
+    groups. Group labels are caller-supplied and cannot prove source lineage.
     """
     now = time.time() if now is None else float(now)
     target = target_claim.strip().casefold()
     usable = [
         e for e in evidence
-        if e.is_fresh(now) and e.claim.strip().casefold() == target
+        if e.claim.strip().casefold() == target
     ]
-    if not usable:
-        return 0.0
-
-    best_by_group: dict[str, float] = {}
-    for item in usable:
-        group = (item.independent_group or item.source).strip().casefold()
-        best_by_group[group] = max(best_by_group.get(group, 0.0), _normalized_confidence(item.confidence))
-
+    best_by_group = _grouped_support(usable, now)
     remaining_risk = 1.0
     for confidence in best_by_group.values():
         remaining_risk *= 1.0 - confidence
@@ -127,16 +153,16 @@ def probe(
         raise ValueError("now must be finite")
     if not isfinite(float(act_threshold)) or not 0.0 <= float(act_threshold) <= 1.0:
         raise ValueError("act_threshold must be finite and within [0, 1]")
-    if min_independent_sources < 1:
-        raise ValueError("min_independent_sources must be at least 1")
+    if isinstance(min_independent_sources, bool) or not isinstance(min_independent_sources, int) or min_independent_sources < 1:
+        raise ValueError("min_independent_sources must be a positive integer")
     if not isinstance(target_claim, str) or not target_claim.strip():
         raise ValueError("target_claim must be a non-empty string")
 
     fresh = [e for e in evidence if e.is_fresh(now)]
     matching = [e for e in fresh if e.claim.strip().casefold() == target_claim.strip().casefold()]
-    groups = {(e.independent_group or e.source).strip().casefold() for e in matching}
+    groups = _grouped_support(matching, now)
     conflicts = detect_conflicts(fresh)
-    score = support_score(fresh, target_claim, now)
+    score = support_score(matching, target_claim, now)
 
     reasons: list[str] = []
     if conflicts:

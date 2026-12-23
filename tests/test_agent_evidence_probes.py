@@ -26,6 +26,20 @@ class EvidenceProbeTests(unittest.TestCase):
         self.assertEqual(result.decision, Decision.VERIFY)
         self.assertEqual(result.independent_count, 1)
 
+    def test_one_source_cannot_mint_independence_with_multiple_group_labels(self):
+        evidence = [
+            Evidence("valid", "same-source", 0.99, self.now, independent_group="group-a"),
+            Evidence("valid", "same-source", 0.99, self.now, independent_group="group-b"),
+        ]
+        result = probe(evidence, "valid", now=self.now)
+        self.assertEqual(result.independent_count, 1)
+        self.assertEqual(result.decision, Decision.VERIFY)
+
+    def test_independence_threshold_must_be_a_positive_integer(self):
+        for invalid in (True, 1.5, 0, -1):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                probe([], "valid", now=self.now, min_independent_sources=invalid)
+
     def test_keyed_conflict_escalates(self):
         evidence = [
             Evidence("valid", "registry", 0.99, self.now, independent_group="registry", claim_key="document.status"),
