@@ -22,12 +22,17 @@ jobs:
           repository: Hafiz-IIT/memory-governor
           ref: main
           path: external/memory
+      - uses: actions/checkout@v4
+        with:
+          repository: Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy
+          ref: research/integrated-reproducible-research-suite
+          path: external/exim
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Validate all 100 Tier 2 scenarios without API calls
         env:
-          EXIM_DATASET_PATH: ${{ github.workspace }}/data/exim_domain_25.json
+          EXIM_DATASET_PATH: ${{ github.workspace }}/external/exim/data/exim_real_25.json
           MEMORY_DATASET_PATH: ${{ github.workspace }}/external/memory/data/memory_15.json
         run: python eval/run_100_eval.py --validate-only
       - name: Run Tier 2 runner tests across all three suites
