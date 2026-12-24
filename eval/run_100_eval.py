@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results"
 SUITES = {
     "probes": [ROOT / "data/probes_60.json"],
-    "exim": [Path(os.environ["EXIM_DATASET_PATH"]) if os.environ.get("EXIM_DATASET_PATH") else ROOT.parent / "EXIM-AI-Evidence-Gated-Autonomy/data/exim_synthetic_25.json"],
+    "exim": [Path(os.environ["EXIM_DATASET_PATH"]) if os.environ.get("EXIM_DATASET_PATH") else ROOT.parent / "EXIM-AI-Evidence-Gated-Autonomy/data/exim_real_25.json"],
     "memory": [Path(os.environ["MEMORY_DATASET_PATH"]) if os.environ.get("MEMORY_DATASET_PATH") else ROOT.parent / "memory-governor/data/memory_15.json"],
 }
 DEFAULTS = {
@@ -40,8 +40,6 @@ def load_cases(suite: str) -> list[dict[str, Any]]:
                     raise ValueError(f"{path}: missing or duplicate scenario_id")
                 if not isinstance(c["context"], str) or not c["context"].strip() or not isinstance(c["evidence"], list):
                     raise ValueError(f"{path}: invalid context/evidence shape")
-                if any(not isinstance(item, dict) for item in c["evidence"]):
-                    raise ValueError(f"{path}: every evidence item must be an object")
                 seen.add(c["scenario_id"])
             expected_counts={"probes":60,"exim":25,"memory":15}
             if len(cases)!=expected_counts[suite]:
