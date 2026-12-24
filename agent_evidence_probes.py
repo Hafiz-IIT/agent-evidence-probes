@@ -102,6 +102,8 @@ def _grouped_support(
     """
     if source_group_resolver is None:
         return {}
+    if not callable(source_group_resolver):
+        raise TypeError("source_group_resolver must be callable")
     by_source: dict[str, dict[str, object]] = {}
     for item in evidence:
         if not item.is_fresh(now):
@@ -121,7 +123,12 @@ def _grouped_support(
     best_by_group: dict[str, float] = {}
     for source, record in by_source.items():
         groups = record["groups"]
-        effective_group = next(iter(groups)) if len(groups) == 1 else f"ambiguous-source:{source}"
+        # A source that resolves inconsistently is not credited at all.
+        # Giving it a synthetic unique group would accidentally let it count
+        # as independent from sources mapped to either conflicting group.
+        if len(groups) != 1:
+            continue
+        effective_group = next(iter(groups))
         best_by_group[effective_group] = max(
             best_by_group.get(effective_group, 0.0),
             float(record["confidence"]),
