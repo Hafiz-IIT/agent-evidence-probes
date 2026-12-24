@@ -47,7 +47,7 @@ jobs:
       LLM_PROVIDER: groq
       LLM_MODEL: ${{ inputs.model }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      EXIM_DATASET_PATH: ${{ github.workspace }}/external/exim/data/exim_real_25.json
+      EXIM_DATASET_PATH: ${{ github.workspace }}/data/exim_domain_25.json
       MEMORY_DATASET_PATH: ${{ github.workspace }}/external/memory/data/memory_15.json
       EVAL_SUITE: ${{ inputs.suite }}
     steps:
@@ -55,12 +55,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy
-          ref: research/100-scenario-eval-suite
-          path: external/exim
+          ref: main
+          path: external/memory
       - uses: actions/checkout@v4
         with:
           repository: Hafiz-IIT/memory-governor
-          ref: research/100-scenario-eval-suite
+          ref: main
           path: external/memory
       - uses: actions/setup-python@v5
         with:
