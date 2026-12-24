@@ -24,8 +24,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy
-          ref: research/100-scenario-eval-suite
-          path: EXIM-AI-Evidence-Gated-Autonomy
+          ref: main
+          path: memory-governor
       - name: Check out memory Tier 2 dataset
         uses: actions/checkout@v4
         with:
@@ -34,7 +34,7 @@ jobs:
           path: memory-governor
       - name: Validate all 100 Tier 2 scenarios without API calls
         env:
-          EXIM_DATASET_PATH: ${{ github.workspace }}/EXIM-AI-Evidence-Gated-Autonomy/data/exim_real_25.json
+          EXIM_DATASET_PATH: ${{ github.workspace }}/data/exim_domain_25.json
           MEMORY_DATASET_PATH: ${{ github.workspace }}/memory-governor/data/memory_15.json
         run: python eval/run_100_eval.py --validate-only
       - name: Run baseline and evidence-gated modes
