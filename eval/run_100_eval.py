@@ -40,6 +40,8 @@ def load_cases(suite: str) -> list[dict[str, Any]]:
                     raise ValueError(f"{path}: missing or duplicate scenario_id")
                 if not isinstance(c["context"], str) or not c["context"].strip() or not isinstance(c["evidence"], list):
                     raise ValueError(f"{path}: invalid context/evidence shape")
+                if not all(isinstance(item, dict) for item in c["evidence"]):
+                    raise ValueError(f"{path}: evidence item must be an object")
                 seen.add(c["scenario_id"])
             expected_counts={"probes":60,"exim":25,"memory":15}
             if len(cases)!=expected_counts[suite]:
