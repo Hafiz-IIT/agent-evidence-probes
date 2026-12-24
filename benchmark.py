@@ -36,7 +36,8 @@ def evaluate_scenarios(scenarios: tuple[Scenario, ...], *, now: float) -> dict:
     rows = []
     correct = 0
     for scenario in scenarios:
-        result = probe(scenario.evidence, scenario.target_claim, now=now)
+        trusted_groups = {"extractor": "model", "registry": "external"}
+        result = probe(scenario.evidence, scenario.target_claim, now=now, source_group_resolver=lambda source: trusted_groups.get(source))
         ok = result.decision == scenario.expected
         correct += int(ok)
         rows.append({
