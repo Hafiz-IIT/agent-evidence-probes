@@ -54,11 +54,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: Hafiz-IIT/EXIM-AI-Evidence-Gated-Autonomy
-          ref: main
-          path: external/memory
-      - uses: actions/checkout@v4
-        with:
           repository: Hafiz-IIT/memory-governor
           ref: main
           path: external/memory
