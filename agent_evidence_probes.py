@@ -132,10 +132,12 @@ def _grouped_support(
 def support_score(evidence: Iterable[Evidence], target_claim: str, now: float | None = None, *, source_group_resolver: Callable[[str], str | None] | None = None) -> float:
     """Return a heuristic support index, not a calibrated probability.
 
-    The noisy-OR-style aggregation assumes declared independence between
-    groups. Group labels are caller-supplied and cannot prove source lineage.
+    The noisy-OR-style aggregation assumes independence between groups. Groups
+    are credited only when resolved by the injected trusted source registry.
     """
-    now = time.time() if now is None else float(now)
+    now = time.time() if now is None else now
+    if isinstance(now, bool) or not isinstance(now, (int, float)) or not isfinite(now):
+        raise ValueError("now must be finite")
     if not isinstance(target_claim, str) or not target_claim.strip():
         raise ValueError("target_claim must be a non-empty string")
     target = target_claim.strip().casefold()
@@ -159,10 +161,10 @@ def probe(
     now: float | None = None,
     source_group_resolver: Callable[[str], str | None] | None = None,
 ) -> ProbeResult:
-    now = time.time() if now is None else float(now)
-    if not isfinite(now):
+    now = time.time() if now is None else now
+    if isinstance(now, bool) or not isinstance(now, (int, float)) or not isfinite(now):
         raise ValueError("now must be finite")
-    if not isfinite(float(act_threshold)) or not 0.0 <= float(act_threshold) <= 1.0:
+    if isinstance(act_threshold, bool) or not isinstance(act_threshold, (int, float)) or not isfinite(act_threshold) or not 0.0 <= act_threshold <= 1.0:
         raise ValueError("act_threshold must be finite and within [0, 1]")
     if isinstance(min_independent_sources, bool) or not isinstance(min_independent_sources, int) or min_independent_sources < 1:
         raise ValueError("min_independent_sources must be a positive integer")
