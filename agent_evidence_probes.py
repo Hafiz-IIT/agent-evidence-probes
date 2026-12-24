@@ -182,7 +182,12 @@ def probe(
     matching = [e for e in fresh if e.claim.strip().casefold() == target_claim.strip().casefold()]
     groups = _grouped_support(matching, now, source_group_resolver)
     conflicts = detect_conflicts(fresh)
-    score = support_score(matching, target_claim, now, source_group_resolver=source_group_resolver)
+    # Reuse the already-resolved groups so the trust registry is consulted only
+    # once per evidence item; count and score must share one provenance snapshot.
+    remaining_risk = 1.0
+    for confidence in groups.values():
+        remaining_risk *= 1.0 - confidence
+    score = 1.0 - remaining_risk
 
     reasons: list[str] = []
     if conflicts:
