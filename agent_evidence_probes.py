@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 from math import isfinite
-from typing import Iterable, Sequence
+from typing import Callable, Iterable, Sequence
 import time
 
 
@@ -28,11 +28,11 @@ class Evidence:
             raise ValueError("claim must be a non-empty string")
         if not isinstance(self.source, str) or not self.source.strip():
             raise ValueError("source must be a non-empty string")
-        if not isfinite(float(self.confidence)) or not 0.0 <= float(self.confidence) <= 1.0:
+        if isinstance(self.confidence, bool) or not isinstance(self.confidence, (int, float)) or not isfinite(float(self.confidence)) or not 0.0 <= float(self.confidence) <= 1.0:
             raise ValueError("confidence must be finite and within [0, 1]")
-        if not isfinite(float(self.observed_at)):
+        if isinstance(self.observed_at, bool) or not isinstance(self.observed_at, (int, float)) or not isfinite(float(self.observed_at)):
             raise ValueError("observed_at must be finite")
-        if not isfinite(float(self.ttl_seconds)) or float(self.ttl_seconds) < 0.0:
+        if isinstance(self.ttl_seconds, bool) or not isinstance(self.ttl_seconds, (int, float)) or not isfinite(float(self.ttl_seconds)) or float(self.ttl_seconds) < 0.0:
             raise ValueError("ttl_seconds must be finite and non-negative")
         if self.independent_group is not None:
             if not isinstance(self.independent_group, str) or not self.independent_group.strip():
@@ -42,8 +42,8 @@ class Evidence:
                 raise ValueError("claim_key must be a non-empty string when supplied")
 
     def is_fresh(self, now: float | None = None) -> bool:
-        now = time.time() if now is None else float(now)
-        if not isfinite(now):
+        now = time.time() if now is None else now
+        if isinstance(now, bool) or not isinstance(now, (int, float)) or not isfinite(now):
             raise ValueError("now must be finite")
         age = now - float(self.observed_at)
         return 0.0 <= age <= float(self.ttl_seconds)
@@ -88,20 +88,29 @@ def detect_conflicts(evidence: Sequence[Evidence]) -> tuple[str, ...]:
     return tuple(conflicts)
 
 
-def _grouped_support(evidence: Iterable[Evidence], now: float) -> dict[str, float]:
-    """Aggregate conservatively without letting one source mint independence.
+def _grouped_support(
+    evidence: Iterable[Evidence],
+    now: float,
+    source_group_resolver: Callable[[str], str | None] | None,
+) -> dict[str, float]:
+    """Aggregate only groups resolved by an injected trusted source registry.
 
-    A source that supplies conflicting independence labels is collapsed into a
-    source-specific group. Distinct sources sharing one declared group remain
-    correlated. Labels are still caller-supplied metadata, not authenticated
-    proof of independent origin.
+    Caller-provided independent_group metadata is deliberately ignored. Without
+    a trusted resolver, no source is credited as independent and action gating
+    fails closed. The resolver must authenticate source lineage outside this
+    library; a simple caller-controlled mapping is not a trust boundary.
     """
+    if source_group_resolver is None:
+        return {}
     by_source: dict[str, dict[str, object]] = {}
     for item in evidence:
         if not item.is_fresh(now):
             continue
         source = item.source.strip().casefold()
-        group = (item.independent_group or source).strip().casefold()
+        resolved = source_group_resolver(item.source)
+        if not isinstance(resolved, str) or not resolved.strip():
+            continue
+        group = resolved.strip().casefold()
         record = by_source.setdefault(source, {"groups": set(), "confidence": 0.0})
         record["groups"].add(group)
         record["confidence"] = max(
@@ -112,7 +121,6 @@ def _grouped_support(evidence: Iterable[Evidence], now: float) -> dict[str, floa
     best_by_group: dict[str, float] = {}
     for source, record in by_source.items():
         groups = record["groups"]
-        # A single source cannot count as multiple independent observations.
         effective_group = next(iter(groups)) if len(groups) == 1 else f"ambiguous-source:{source}"
         best_by_group[effective_group] = max(
             best_by_group.get(effective_group, 0.0),
@@ -121,19 +129,23 @@ def _grouped_support(evidence: Iterable[Evidence], now: float) -> dict[str, floa
     return best_by_group
 
 
-def support_score(evidence: Iterable[Evidence], target_claim: str, now: float | None = None) -> float:
+def support_score(evidence: Iterable[Evidence], target_claim: str, now: float | None = None, *, source_group_resolver: Callable[[str], str | None] | None = None) -> float:
     """Return a heuristic support index, not a calibrated probability.
 
-    The noisy-OR-style aggregation assumes declared independence between
-    groups. Group labels are caller-supplied and cannot prove source lineage.
+    The noisy-OR-style aggregation assumes independence between groups. Groups
+    are credited only when resolved by the injected trusted source registry.
     """
-    now = time.time() if now is None else float(now)
+    now = time.time() if now is None else now
+    if isinstance(now, bool) or not isinstance(now, (int, float)) or not isfinite(now):
+        raise ValueError("now must be finite")
+    if not isinstance(target_claim, str) or not target_claim.strip():
+        raise ValueError("target_claim must be a non-empty string")
     target = target_claim.strip().casefold()
     usable = [
         e for e in evidence
         if e.claim.strip().casefold() == target
     ]
-    best_by_group = _grouped_support(usable, now)
+    best_by_group = _grouped_support(usable, now, source_group_resolver)
     remaining_risk = 1.0
     for confidence in best_by_group.values():
         remaining_risk *= 1.0 - confidence
@@ -147,11 +159,12 @@ def probe(
     act_threshold: float = 0.90,
     min_independent_sources: int = 2,
     now: float | None = None,
+    source_group_resolver: Callable[[str], str | None] | None = None,
 ) -> ProbeResult:
-    now = time.time() if now is None else float(now)
-    if not isfinite(now):
+    now = time.time() if now is None else now
+    if isinstance(now, bool) or not isinstance(now, (int, float)) or not isfinite(now):
         raise ValueError("now must be finite")
-    if not isfinite(float(act_threshold)) or not 0.0 <= float(act_threshold) <= 1.0:
+    if isinstance(act_threshold, bool) or not isinstance(act_threshold, (int, float)) or not isfinite(act_threshold) or not 0.0 <= act_threshold <= 1.0:
         raise ValueError("act_threshold must be finite and within [0, 1]")
     if isinstance(min_independent_sources, bool) or not isinstance(min_independent_sources, int) or min_independent_sources < 1:
         raise ValueError("min_independent_sources must be a positive integer")
@@ -160,9 +173,9 @@ def probe(
 
     fresh = [e for e in evidence if e.is_fresh(now)]
     matching = [e for e in fresh if e.claim.strip().casefold() == target_claim.strip().casefold()]
-    groups = _grouped_support(matching, now)
+    groups = _grouped_support(matching, now, source_group_resolver)
     conflicts = detect_conflicts(fresh)
-    score = support_score(matching, target_claim, now)
+    score = support_score(matching, target_claim, now, source_group_resolver=source_group_resolver)
 
     reasons: list[str] = []
     if conflicts:

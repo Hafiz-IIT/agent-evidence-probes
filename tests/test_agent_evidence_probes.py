@@ -12,7 +12,7 @@ class EvidenceProbeTests(unittest.TestCase):
             Evidence("valid", "extractor", 0.95, self.now, independent_group="model"),
             Evidence("valid", "registry", 0.90, self.now, independent_group="external"),
         ]
-        result = probe(evidence, "valid", now=self.now)
+        result = probe(evidence, "valid", now=self.now, source_group_resolver=lambda source: {"extractor": "model", "registry": "external"}.get(source))
         self.assertEqual(result.decision, Decision.ACT)
         self.assertEqual(result.independent_count, 2)
         self.assertGreaterEqual(result.support_score, 0.90)
@@ -22,7 +22,7 @@ class EvidenceProbeTests(unittest.TestCase):
             Evidence("valid", "a", 0.99, self.now, independent_group="same"),
             Evidence("valid", "b", 0.99, self.now, independent_group="same"),
         ]
-        result = probe(evidence, "valid", now=self.now)
+        result = probe(evidence, "valid", now=self.now, source_group_resolver=lambda source: "same")
         self.assertEqual(result.decision, Decision.VERIFY)
         self.assertEqual(result.independent_count, 1)
 
@@ -31,7 +31,7 @@ class EvidenceProbeTests(unittest.TestCase):
             Evidence("valid", "same-source", 0.99, self.now, independent_group="group-a"),
             Evidence("valid", "same-source", 0.99, self.now, independent_group="group-b"),
         ]
-        result = probe(evidence, "valid", now=self.now)
+        result = probe(evidence, "valid", now=self.now, source_group_resolver=lambda source: "trusted-group")
         self.assertEqual(result.independent_count, 1)
         self.assertEqual(result.decision, Decision.VERIFY)
 
@@ -87,6 +87,25 @@ class EvidenceProbeTests(unittest.TestCase):
             probe([], "valid", now=self.now, act_threshold=1.1)
         with self.assertRaises(ValueError):
             probe([], "valid", now=self.now, min_independent_sources=0)
+
+    def test_caller_declared_independent_groups_cannot_authorize_without_registry(self):
+        evidence = [
+            Evidence("valid", "source-a", 0.99, self.now, independent_group="group-a"),
+            Evidence("valid", "source-b", 0.99, self.now, independent_group="group-b"),
+        ]
+        result = probe(evidence, "valid", now=self.now)
+        self.assertEqual(result.decision, Decision.VERIFY)
+        self.assertEqual(result.independent_count, 0)
+        self.assertEqual(result.support_score, 0.0)
+
+    def test_trusted_registry_collapses_correlated_sources(self):
+        evidence = [
+            Evidence("valid", "camera-a", 0.99, self.now, independent_group="claimed-a"),
+            Evidence("valid", "camera-b", 0.99, self.now, independent_group="claimed-b"),
+        ]
+        result = probe(evidence, "valid", now=self.now, source_group_resolver=lambda source: "same-camera-cluster")
+        self.assertEqual(result.independent_count, 1)
+        self.assertEqual(result.decision, Decision.VERIFY)
 
 
 if __name__ == "__main__":
