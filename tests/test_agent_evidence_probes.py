@@ -108,5 +108,27 @@ class EvidenceProbeTests(unittest.TestCase):
         self.assertEqual(result.decision, Decision.VERIFY)
 
 
+    def test_inconsistent_trusted_source_resolution_is_not_credited(self):
+        evidence = [
+            Evidence("valid", "same-source", 0.99, self.now),
+            Evidence("valid", "same-source", 0.99, self.now),
+            Evidence("valid", "independent-source", 0.99, self.now),
+        ]
+        resolutions = iter(("group-a", "group-b", "group-c"))
+        result = probe(
+            evidence,
+            "valid",
+            now=self.now,
+            source_group_resolver=lambda source: next(resolutions),
+        )
+        self.assertEqual(result.independent_count, 1)
+        self.assertEqual(result.decision, Decision.VERIFY)
+
+    def test_non_callable_source_registry_is_rejected(self):
+        evidence = [Evidence("valid", "source", 0.99, self.now)]
+        with self.assertRaisesRegex(TypeError, "must be callable"):
+            probe(evidence, "valid", now=self.now, source_group_resolver="untrusted")
+
+
 if __name__ == "__main__":
     unittest.main()
