@@ -34,3 +34,8 @@ When does explicit evidence structure reduce unsafe action authorization compare
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+
+## Source dependency graph
+
+Evidence may now include `derived_from` source identifiers. The probe computes connected dependency components across declared upstream relationships and counts transitive descendants as one support group. A source derived from a common upstream record cannot add another independent-support vote. These edges remain caller-supplied provenance assertions, not authenticated facts. The noisy-OR `support_score` is explicitly identified in the result as an uncalibrated heuristic, not a probability; calibration must be established separately on held-out adjudicated data.
