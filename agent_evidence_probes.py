@@ -28,6 +28,7 @@ class Evidence:
     ttl_seconds: float = 3600.0
     independent_group: str | None = None
     claim_key: str | None = None
+    derived_from: tuple[str, ...] = ()
 
     def __post_init__(self):
         for name, value in (("claim", self.claim), ("source", self.source)):
@@ -48,6 +49,12 @@ class Evidence:
             not isinstance(self.claim_key, str) or not self.claim_key.strip()
         ):
             raise ValueError("claim_key must be non-empty when supplied")
+        if not isinstance(self.derived_from, tuple) or any(
+            not isinstance(source, str) or not source.strip() for source in self.derived_from
+        ):
+            raise ValueError("derived_from must be a tuple of non-empty source identifiers")
+        if self.source in self.derived_from:
+            raise ValueError("a source cannot declare itself as an upstream dependency")
 
     def is_fresh(self, now: float | None = None) -> bool:
         now = _finite("now", time.time() if now is None else now)
@@ -64,6 +71,10 @@ class ProbeResult:
     independent_count: int
     conflicting_claims: tuple[str, ...]
     reasons: tuple[str, ...]
+
+    @property
+    def support_score_semantics(self) -> str:
+        return "uncalibrated_noisy_or_heuristic_not_a_probability"
 
 
 def _normalized_confidence(value: float) -> float:
@@ -95,6 +106,35 @@ def detect_conflicts(evidence: Sequence[Evidence]) -> tuple[str, ...]:
     return tuple(sorted(conflicts))
 
 
+def _dependency_roots(evidence: Sequence[Evidence]) -> dict[str, str]:
+    """Build connected dependency components from declared source lineage.
+
+    These relationships are caller-supplied provenance assertions, not
+    authenticated facts. Shared upstream identifiers merge dependent sources.
+    """
+    parent: dict[str, str] = {}
+
+    def find(value: str) -> str:
+        parent.setdefault(value, value)
+        if parent[value] != value:
+            parent[value] = find(parent[value])
+        return parent[value]
+
+    def union(left: str, right: str) -> None:
+        a, b = find(left), find(right)
+        if a != b:
+            low, high = sorted((a, b))
+            parent[high] = low
+
+    for item in evidence:
+        find(item.source)
+        if item.independent_group:
+            union(item.source, item.independent_group.strip())
+        for upstream in item.derived_from:
+            union(item.source, upstream.strip())
+    return {source: find(source) for source in list(parent)}
+
+
 def support_score(evidence: Iterable[Evidence], target_claim: str, now: float | None = None) -> float:
     if not isinstance(target_claim, str) or not target_claim.strip():
         raise ValueError("target_claim must be a non-empty string")
@@ -106,9 +146,10 @@ def support_score(evidence: Iterable[Evidence], target_claim: str, now: float | 
     usable = [e for e in rows if e.is_fresh(now) and e.claim.strip().casefold() == target]
     if not usable:
         return 0.0
+    roots = _dependency_roots([e for e in rows if e.is_fresh(now)])
     best_by_group: dict[str, float] = {}
     for item in usable:
-        group = item.independent_group or item.source
+        group = roots[item.source]
         best_by_group[group] = max(best_by_group.get(group, 0.0), _normalized_confidence(item.confidence))
     remaining_risk = 1.0
     for confidence in best_by_group.values():
@@ -138,7 +179,8 @@ def probe(
     now = _finite("now", time.time() if now is None else now)
     fresh = [e for e in evidence if e.is_fresh(now)]
     matching = [e for e in fresh if e.claim.strip().casefold() == target_claim.strip().casefold()]
-    groups = {e.independent_group or e.source for e in matching}
+    roots = _dependency_roots(fresh)
+    groups = {roots[e.source] for e in matching}
     conflicts = detect_conflicts(fresh)
     score = support_score(fresh, target_claim, now)
 
