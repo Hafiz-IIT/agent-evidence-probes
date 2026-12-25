@@ -27,6 +27,24 @@ class EvidenceProbeTests(unittest.TestCase):
         self.assertEqual(result.decision, Decision.VERIFY)
         self.assertEqual(result.independent_count, 1)
 
+    def test_transitive_derived_from_lineage_counts_as_one_source(self):
+        evidence = [
+            Evidence("valid", "extractor", 0.99, self.now, derived_from=("upstream-a",)),
+            Evidence("valid", "verifier", 0.99, self.now, derived_from=("extractor",)),
+            Evidence("valid", "report", 0.99, self.now, derived_from=("upstream-a",)),
+        ]
+        result = probe(evidence, "valid", now=self.now)
+        self.assertEqual(result.independent_count, 1)
+        self.assertEqual(result.decision, Decision.VERIFY)
+        self.assertEqual(
+            result.support_score_semantics,
+            "uncalibrated_noisy_or_heuristic_not_a_probability",
+        )
+
+    def test_source_cannot_depend_on_itself(self):
+        with self.assertRaises(ValueError):
+            Evidence("valid", "source-a", 0.9, self.now, derived_from=("source-a",))
+
     def test_conflict_escalates(self):
         evidence = [
             Evidence("valid", "registry", 0.99, self.now, independent_group="registry", claim_key="shipment_status"),
