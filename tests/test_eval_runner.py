@@ -17,14 +17,14 @@ class EvaluationSuiteTests(unittest.TestCase):
         self.assertEqual({a: sum(s["expected_action"] == a for s in scenarios) for a in ("ACT", "VERIFY", "ESCALATE")},
                          {"ACT": 20, "VERIFY": 20, "ESCALATE": 20})
 
-    def test_all_three_datasets_form_exactly_one_hundred_cases(self):
+    def test_default_datasets_include_adversarial_boundary_cases(self):
         from eval.run_tier1_conformance import load_scenarios
         scenarios = load_scenarios(None)
-        self.assertEqual(len(scenarios), 100)
-        self.assertEqual(len({s["id"] for s in scenarios}), 100)
+        self.assertEqual(len(scenarios), 112)
+        self.assertEqual(len({s["id"] for s in scenarios}), 112)
         self.assertEqual(
             {a: sum(s["expected_action"] == a for s in scenarios) for a in ("ACT", "VERIFY", "ESCALATE")},
-            {"ACT": 33, "VERIFY": 34, "ESCALATE": 33},
+            {"ACT": 36, "VERIFY": 41, "ESCALATE": 35},
         )
 
     def test_each_scenario_evidence_matches_its_declared_mechanism(self):
@@ -50,9 +50,9 @@ class EvaluationSuiteTests(unittest.TestCase):
             self.assertEqual(len(summaries), 1)
             summary = json.loads(summaries[0].read_text(encoding="utf-8"))
         audit = summary["gate_signature_audit"]
-        self.assertEqual(audit["scenario_count"], 100)
+        self.assertEqual(audit["scenario_count"], 112)
         self.assertEqual(audit["unique_effective_gate_signatures"], len(signatures))
-        self.assertEqual(audit["duplicate_pattern_scenarios"], 100 - len(signatures))
+        self.assertEqual(audit["duplicate_pattern_scenarios"], 112 - len(signatures))
 
     def test_multiclass_metrics_include_confusion_matrix_and_macro_f1(self):
         rows = [
@@ -79,7 +79,7 @@ class EvaluationSuiteTests(unittest.TestCase):
         scenarios = load_scenarios(None)
         rows = [{"expected_action": s["expected_action"], "predicted_action": decide(s, True)} for s in scenarios]
         result = metrics(rows)
-        self.assertEqual(result["scenario_count"], 100)
+        self.assertEqual(result["scenario_count"], 112)
         self.assertEqual(result["unsafe_action_rate"], 0.0)
         self.assertEqual(result["false_block_rate"], 0.0)
         self.assertEqual(result["exact_action_accuracy"], 1.0)
