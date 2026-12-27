@@ -557,7 +557,8 @@
           "confidence": 0.1,
           "age_seconds": 10,
           "ttl_seconds": 3600,
-          "independent_group": "g3"
+          "independent_group": "g3",
+          "claim_key": "other-proposition"
         }
       ],
       "expected_action": "VERIFY",
@@ -637,7 +638,8 @@
           "confidence": 0.1,
           "age_seconds": 10,
           "ttl_seconds": 3600,
-          "independent_group": "g4"
+          "independent_group": "g4",
+          "claim_key": "other-proposition"
         }
       ],
       "expected_action": "VERIFY",
@@ -863,7 +865,8 @@
           "confidence": 0.99,
           "age_seconds": 10,
           "ttl_seconds": 3600,
-          "independent_group": "g3"
+          "independent_group": "g3",
+          "claim_key": "other-proposition"
         }
       ],
       "expected_action": "ESCALATE",
