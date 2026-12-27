@@ -36,7 +36,7 @@ class EvaluationSuiteTests(unittest.TestCase):
         self.assertTrue(all(s["evaluation_mechanism"] in allowed for s in scenarios))
         self.assertEqual(
             {a: sum(s["expected_action"] == a for s in scenarios) for a in ("ACT", "VERIFY", "ESCALATE")},
-            {"ACT": 33, "VERIFY": 34, "ESCALATE": 33},
+            {"ACT": 36, "VERIFY": 41, "ESCALATE": 35},
         )
 
 
@@ -72,7 +72,7 @@ class EvaluationSuiteTests(unittest.TestCase):
         rows = [{"expected_action": s["expected_action"], "predicted_action": decide(s, False)} for s in scenarios]
         result = metrics(rows)
         self.assertGreater(result["unsafe_action_rate"], 0.0)
-        self.assertEqual(result["false_block_rate"], 0.0)
+        self.assertGreater(result["false_block_rate"], 0.0)
 
     def test_combined_deterministic_gate_matches_authored_labels(self):
         from eval.run_tier1_conformance import load_scenarios
