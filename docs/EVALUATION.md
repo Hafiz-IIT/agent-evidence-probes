@@ -39,3 +39,25 @@ python -m unittest discover -s tests -v
 ## Source dependency graph
 
 Evidence may now include `derived_from` source identifiers. The probe computes connected dependency components across declared upstream relationships and counts transitive descendants as one support group. A source derived from a common upstream record cannot add another independent-support vote. These edges remain caller-supplied provenance assertions, not authenticated facts. The noisy-OR `support_score` is explicitly identified in the result as an uncalibrated heuristic, not a probability; calibration must be established separately on held-out adjudicated data.
+
+
+## Expanded default conformance suite
+
+The default Tier 1 runner now includes `data/adversarial_boundary_12.json` in addition to the original three datasets, for 112 authored synthetic scenarios. The added cases vary effective gate inputs across:
+
+- high-margin, near-threshold, and three-source independent support;
+- empty and expired evidence;
+- weak two-source and three-source support;
+- shared-lineage dependency;
+- one-source high-confidence evidence;
+- conflict despite otherwise strong support; and
+- evidence assigned to a different claim key.
+
+The runner reports effective gate-signature reuse in each result. This is a deterministic policy-input diagnostic only; it is not a semantic diversity score, an independence estimate, or statistical evidence. The scenarios are authored tests, not deployed-agent traces or human-labelled examples.
+
+Run the expanded default suite with:
+
+```bash
+python eval/run_tier1_conformance.py --mode both
+python -m unittest discover -s tests -v
+```
