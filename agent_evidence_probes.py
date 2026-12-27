@@ -131,13 +131,18 @@ def _dependency_roots(evidence: Sequence[Evidence]) -> dict[str, str]:
             low, high = sorted((a, b))
             parent[high] = low
 
+    # Keep source identifiers and caller-declared group labels in separate
+    # namespaces. Otherwise a group label that happens to equal another
+    # source ID can accidentally merge unrelated provenance components.
+    source_nodes = {item.source: f"source:{item.source}" for item in evidence}
     for item in evidence:
-        find(item.source)
+        source_node = source_nodes[item.source]
+        find(source_node)
         if item.independent_group:
-            union(item.source, item.independent_group.strip())
+            union(source_node, f"group:{item.independent_group.strip()}")
         for upstream in item.derived_from:
-            union(item.source, upstream.strip())
-    return {source: find(source) for source in list(parent)}
+            union(source_node, f"source:{upstream.strip()}")
+    return {source: find(node) for source, node in source_nodes.items()}
 
 
 def support_score(
