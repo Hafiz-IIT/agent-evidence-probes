@@ -43,15 +43,16 @@ Evidence may now include `derived_from` source identifiers. The probe computes c
 
 ## Expanded default conformance suite
 
-The default Tier 1 runner now includes `data/adversarial_boundary_12.json` in addition to the original three datasets, for 112 authored synthetic scenarios. The added cases vary effective gate inputs across:
+The default Tier 1 runner now includes `data/adversarial_boundary_12.json` and `data/threshold_sensitivity_12.json` in addition to the original three datasets, for 124 authored synthetic scenarios. The added cases vary effective gate inputs across:
 
 - high-margin, near-threshold, and three-source independent support;
 - empty and expired evidence;
 - weak two-source and three-source support;
 - shared-lineage dependency;
 - one-source high-confidence evidence;
-- conflict despite otherwise strong support; and
-- evidence assigned to a different claim key.
+- conflict despite otherwise strong support;
+- evidence assigned to a different claim key; and
+- a 12-case confidence-pair sweep spanning below-threshold and above-threshold support scores.
 
 The runner reports effective gate-signature reuse in each result. This is a deterministic policy-input diagnostic only; it is not a semantic diversity score, an independence estimate, or statistical evidence. The scenarios are authored tests, not deployed-agent traces or human-labelled examples.
 
