@@ -125,7 +125,7 @@
         {
           "claim": "supported",
           "source": "source-3",
-          "confidence": 0.2,
+          "confidence": 0.5,
           "age_seconds": 10,
           "ttl_seconds": 3600,
           "independent_group": "g3"
@@ -148,7 +148,7 @@
         {
           "claim": "supported",
           "source": "source-1",
-          "confidence": 0.5,
+          "confidence": 0.6,
           "age_seconds": 10,
           "ttl_seconds": 3600,
           "independent_group": "g1"
@@ -156,7 +156,7 @@
         {
           "claim": "supported",
           "source": "source-2",
-          "confidence": 0.5,
+          "confidence": 0.6,
           "age_seconds": 10,
           "ttl_seconds": 3600,
           "independent_group": "g2"
@@ -164,7 +164,7 @@
         {
           "claim": "supported",
           "source": "source-3",
-          "confidence": 0.5,
+          "confidence": 0.6,
           "age_seconds": 10,
           "ttl_seconds": 3600,
           "independent_group": "g3"
@@ -554,7 +554,7 @@
         {
           "claim": "unrelated",
           "source": "source-3",
-          "confidence": 0.99,
+          "confidence": 0.1,
           "age_seconds": 10,
           "ttl_seconds": 3600,
           "independent_group": "g3"
@@ -634,7 +634,7 @@
         {
           "claim": "unrelated",
           "source": "source-4",
-          "confidence": 0.95,
+          "confidence": 0.1,
           "age_seconds": 10,
           "ttl_seconds": 3600,
           "independent_group": "g4"
