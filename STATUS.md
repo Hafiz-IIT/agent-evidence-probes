@@ -24,3 +24,8 @@
 ## Research boundary
 
 Tier 1 is deterministic software conformance on authored synthetic fixtures. Tier 2 is a planned empirical comparison of real LLM API responses on constructed fictional scenarios. The Tier 2 evidence-gated condition changes the model prompt; it does not wrap the model in an external deterministic controller.
+
+
+## Newly measured Tier 1 limitation (2026-12-27)
+
+The deterministic conformance runner now reports effective-gate signatures alongside its metrics. Across 100 authored synthetic scenarios, the current probe produces **5 unique effective-gate signatures**; 95 scenarios are additional instances within those signature groups. A signature summarizes decision, support score, fresh-evidence count, independent-source count and conflict set. Equal signatures do not prove semantic identity, but this demonstrates that the current 100-case suite exercises a much narrower set of policy behaviours than its scenario count alone suggests. Expand the policy-relevant feature space before presenting this as broad conformance coverage.
