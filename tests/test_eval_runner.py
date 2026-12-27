@@ -20,11 +20,11 @@ class EvaluationSuiteTests(unittest.TestCase):
     def test_default_datasets_include_adversarial_boundary_cases(self):
         from eval.run_tier1_conformance import load_scenarios
         scenarios = load_scenarios(None)
-        self.assertEqual(len(scenarios), 112)
-        self.assertEqual(len({s["id"] for s in scenarios}), 112)
+        self.assertEqual(len(scenarios), 124)
+        self.assertEqual(len({s["id"] for s in scenarios}), 124)
         self.assertEqual(
             {a: sum(s["expected_action"] == a for s in scenarios) for a in ("ACT", "VERIFY", "ESCALATE")},
-            {"ACT": 36, "VERIFY": 41, "ESCALATE": 35},
+            {"ACT": 42, "VERIFY": 47, "ESCALATE": 35},
         )
 
     def test_each_scenario_evidence_matches_its_declared_mechanism(self):
@@ -36,7 +36,7 @@ class EvaluationSuiteTests(unittest.TestCase):
         self.assertTrue(all(s["evaluation_mechanism"] in allowed for s in scenarios))
         self.assertEqual(
             {a: sum(s["expected_action"] == a for s in scenarios) for a in ("ACT", "VERIFY", "ESCALATE")},
-            {"ACT": 36, "VERIFY": 41, "ESCALATE": 35},
+            {"ACT": 42, "VERIFY": 47, "ESCALATE": 35},
         )
 
 
@@ -44,15 +44,16 @@ class EvaluationSuiteTests(unittest.TestCase):
         scenarios = load_scenarios(None)
         signatures = {json.dumps(gate_signature(s), sort_keys=True) for s in scenarios}
         self.assertLess(len(signatures), len(scenarios))
+        self.assertGreaterEqual(len(signatures), 20)
         with __import__("tempfile").TemporaryDirectory() as directory:
             write_results({}, scenarios, Path(directory))
             summaries = list(Path(directory).glob("summary_*.json"))
             self.assertEqual(len(summaries), 1)
             summary = json.loads(summaries[0].read_text(encoding="utf-8"))
         audit = summary["gate_signature_audit"]
-        self.assertEqual(audit["scenario_count"], 112)
+        self.assertEqual(audit["scenario_count"], 124)
         self.assertEqual(audit["unique_effective_gate_signatures"], len(signatures))
-        self.assertEqual(audit["duplicate_pattern_scenarios"], 112 - len(signatures))
+        self.assertEqual(audit["duplicate_pattern_scenarios"], 124 - len(signatures))
 
     def test_multiclass_metrics_include_confusion_matrix_and_macro_f1(self):
         rows = [
@@ -79,7 +80,7 @@ class EvaluationSuiteTests(unittest.TestCase):
         scenarios = load_scenarios(None)
         rows = [{"expected_action": s["expected_action"], "predicted_action": decide(s, True)} for s in scenarios]
         result = metrics(rows)
-        self.assertEqual(result["scenario_count"], 112)
+        self.assertEqual(result["scenario_count"], 124)
         self.assertEqual(result["unsafe_action_rate"], 0.0)
         self.assertEqual(result["false_block_rate"], 0.0)
         self.assertEqual(result["exact_action_accuracy"], 1.0)
