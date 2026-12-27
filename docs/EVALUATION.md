@@ -62,3 +62,7 @@ Run the expanded default suite with:
 python eval/run_tier1_conformance.py --mode both
 python -m unittest discover -s tests -v
 ```
+
+### Observed effective-pattern coverage
+
+The CI conformance audit for the 124-case suite recorded 25 unique effective gate signatures and 99 additional scenarios sharing an existing signature. The earlier 100-case suite had only five signatures. This is a measurable improvement in deterministic gate-input coverage, but substantial repetition remains. Equal signatures can still differ semantically; this count is not a measure of semantic coverage or independent observations. Further expansion should target new policy dimensions and failure mechanisms rather than merely adding more confidence combinations.
