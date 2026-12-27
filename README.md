@@ -44,6 +44,8 @@ More evidence is not automatically better evidence. Repeated or correlated sourc
 - Freshness filtering that rejects expired and future-dated evidence
 - Caller-declared independence groups
 - Conflict detection only for different values attached to the same explicit claim key
+- Optional `target_claim_key` scopes support aggregation and conflict checks to one proposition; without it, the probe conservatively checks the full evidence packet
+- Callers should encode entity, attribute and relevant scope in `claim_key`; the implementation does not infer semantic identity
 - A saturating support heuristic that prevents duplicate evidence in one declared group from increasing the score
 - Explicit ACT / VERIFY / ESCALATE outcomes
 - Deterministic unit tests and CI
@@ -52,7 +54,7 @@ More evidence is not automatically better evidence. Repeated or correlated sourc
 
 This is a research prototype, not a production agent-safety mechanism.
 
-- **Conflict detection is schema-dependent.** The implementation does not infer semantic contradictions from arbitrary natural-language strings. Conflicts are detected only when evidence shares an explicit claim_key.
+- **Conflict detection is schema-dependent.** The implementation does not infer semantic contradictions from arbitrary natural-language strings. Conflicts are detected only when evidence shares an explicit `claim_key`. Passing `target_claim_key` limits the probe to that proposition; omitting it retains a conservative packet-wide conflict check.
 - **Independence is asserted, not proven.** independent_group is caller-supplied metadata. The code does not authenticate sources or establish a real provenance graph.
 - **The support score is not a probability.** Its noisy-OR-style aggregation assumes independence between declared groups; no calibration study currently supports probabilistic interpretation.
 - **The benchmark is small and synthetic.** It is a software regression fixture, not an external model evaluation or a representative safety benchmark.
