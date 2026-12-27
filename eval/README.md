@@ -53,3 +53,8 @@ A smoke test sends exactly one request. A full run should be launched only after
 - Report suite-specific rates and class denominators. The 100-case mix is deliberately constructed and is not a representative sample of deployed operations.
 
 The runner writes raw JSON traces and a Markdown summary under `results/`. Review provider output and scenario text before public release. No model results are claimed until the API run has actually completed.
+
+
+## Tier 1 pattern-diversity diagnostic
+
+The Tier 1 runner records an effective-gate signature for each scenario: decision, support score, fresh-evidence count, independent-source count and conflict set. The current 100 authored cases yield **5 unique effective-gate signatures** (95 additional scenario instances share an existing signature). This is a diagnostic of the current deterministic policy feature space, not a claim that semantically different scenarios are identical. The 100-case count must not be presented as 100 distinct policy patterns or as independent statistical observations. Broader feature and interaction coverage remains required.
