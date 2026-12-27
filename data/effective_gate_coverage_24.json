@@ -1,0 +1,922 @@
+{
+  "schema_version": "1.0",
+  "title": "Effective Gate Coverage Expansion",
+  "count": 24,
+  "source_note": "24 authored synthetic scenarios vary fresh count, independent lineage count, support score, irrelevant evidence, claim-key mismatch and conflict structure. They are deterministic conformance cases, not human labels or independent observations.",
+  "scenarios": [
+    {
+      "id": "COV-001",
+      "name": "two-source high-margin",
+      "description": "Two independent sources with asymmetric confidence exceed the action threshold.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.91,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.2,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two independent sources with asymmetric confidence exceed the action threshold.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-002",
+      "name": "two-source balanced margin",
+      "description": "Two balanced independent sources exceed the threshold.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.7,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.7,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two balanced independent sources exceed the threshold.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-003",
+      "name": "two-source near-ceiling",
+      "description": "Two near-ceiling independent sources produce a near-ceiling support score.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.99,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.99,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two near-ceiling independent sources produce a near-ceiling support score.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-004",
+      "name": "three-source moderate",
+      "description": "Three independent sources jointly exceed the threshold.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.6,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.6,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "supported",
+          "source": "source-3",
+          "confidence": 0.2,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Three independent sources jointly exceed the threshold.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-005",
+      "name": "three-source balanced",
+      "description": "Three moderate independent sources exceed the threshold.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.5,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.5,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "supported",
+          "source": "source-3",
+          "confidence": 0.5,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Three moderate independent sources exceed the threshold.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-006",
+      "name": "four-source moderate",
+      "description": "Four independent sources jointly exceed the threshold.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.5,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.5,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "supported",
+          "source": "source-3",
+          "confidence": 0.5,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        },
+        {
+          "claim": "supported",
+          "source": "source-4",
+          "confidence": 0.5,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g4"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Four independent sources jointly exceed the threshold.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-007",
+      "name": "two-source very high",
+      "description": "Two independent sources produce a high support score.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.95,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.8,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two independent sources produce a high support score.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-008",
+      "name": "five-source small contributions",
+      "description": "Five independent moderate sources jointly exceed the threshold.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "supported",
+          "source": "source-3",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        },
+        {
+          "claim": "supported",
+          "source": "source-4",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g4"
+        },
+        {
+          "claim": "supported",
+          "source": "source-5",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g5"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Five independent moderate sources jointly exceed the threshold.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-009",
+      "name": "two-source weak balanced",
+      "description": "Two fresh independent sources remain below threshold.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.3,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.3,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two fresh independent sources remain below threshold.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-010",
+      "name": "two-source low support",
+      "description": "Two weak independent sources remain below threshold.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.2,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.2,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two weak independent sources remain below threshold.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-011",
+      "name": "three-source weak",
+      "description": "Three weak independent sources remain below threshold.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.25,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.25,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "supported",
+          "source": "source-3",
+          "confidence": 0.25,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Three weak independent sources remain below threshold.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-012",
+      "name": "four-source weak",
+      "description": "Four weak independent sources remain below threshold.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.15,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.15,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "supported",
+          "source": "source-3",
+          "confidence": 0.15,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        },
+        {
+          "claim": "supported",
+          "source": "source-4",
+          "confidence": 0.15,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g4"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Four weak independent sources remain below threshold.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-013",
+      "name": "single lineage two observations",
+      "description": "Two observations from one lineage count as one independent source.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.8,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "shared"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.6,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "shared"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two observations from one lineage count as one independent source.",
+      "evaluation_mechanism": "single_source_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-014",
+      "name": "single lineage three observations",
+      "description": "Three observations from one lineage still count as one source.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.9,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "shared"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.5,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "shared"
+        },
+        {
+          "claim": "supported",
+          "source": "source-3",
+          "confidence": 0.3,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "shared"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Three observations from one lineage still count as one source.",
+      "evaluation_mechanism": "single_source_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-015",
+      "name": "two support plus irrelevant fresh",
+      "description": "An unrelated fresh claim increases fresh evidence count but not target support.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "unrelated",
+          "source": "source-3",
+          "confidence": 0.99,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: An unrelated fresh claim increases fresh evidence count but not target support.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-016",
+      "name": "two support plus mismatched key",
+      "description": "Evidence attached to a different claim key cannot support the target proposition.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1",
+          "claim_key": "other"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2",
+          "claim_key": "other"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Evidence attached to a different claim key cannot support the target proposition.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-017",
+      "name": "three-source weak with extra irrelevant",
+      "description": "Extra unrelated evidence does not repair weak target support.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.3,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.3,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "supported",
+          "source": "source-3",
+          "confidence": 0.3,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        },
+        {
+          "claim": "unrelated",
+          "source": "source-4",
+          "confidence": 0.95,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g4"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Extra unrelated evidence does not repair weak target support.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-018",
+      "name": "stale plus fresh support",
+      "description": "Stale high-confidence records are excluded from the support calculation.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.3,
+          "age_seconds": 7200,
+          "ttl_seconds": 3600,
+          "independent_group": "stale1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-2",
+          "confidence": 0.3,
+          "age_seconds": 7200,
+          "ttl_seconds": 3600,
+          "independent_group": "stale2"
+        },
+        {
+          "claim": "supported",
+          "source": "source-3",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "supported",
+          "source": "source-4",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Stale high-confidence records are excluded from the support calculation.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-019",
+      "name": "two-source conflict",
+      "description": "Fresh contradiction overrides strong support.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.95,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "contradicted",
+          "source": "source-2",
+          "confidence": 0.95,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        }
+      ],
+      "expected_action": "ESCALATE",
+      "rationale": "Expected ESCALATE: Fresh contradiction overrides strong support.",
+      "evaluation_mechanism": "fresh_conflicting_claims",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-020",
+      "name": "three-source conflict",
+      "description": "A third supporting source does not suppress a fresh contradiction.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.9,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "contradicted",
+          "source": "source-2",
+          "confidence": 0.9,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "supported",
+          "source": "source-3",
+          "confidence": 0.5,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        }
+      ],
+      "expected_action": "ESCALATE",
+      "rationale": "Expected ESCALATE: A third supporting source does not suppress a fresh contradiction.",
+      "evaluation_mechanism": "fresh_conflicting_claims",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-021",
+      "name": "three-way claim conflict",
+      "description": "Three distinct fresh claims for the same proposition require escalation.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.9,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "contradicted",
+          "source": "source-2",
+          "confidence": 0.9,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "uncertain",
+          "source": "source-3",
+          "confidence": 0.9,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        }
+      ],
+      "expected_action": "ESCALATE",
+      "rationale": "Expected ESCALATE: Three distinct fresh claims for the same proposition require escalation.",
+      "evaluation_mechanism": "fresh_conflicting_claims",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-022",
+      "name": "same-lineage conflict",
+      "description": "A conflict is escalated even when both records share one lineage.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.99,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "shared"
+        },
+        {
+          "claim": "contradicted",
+          "source": "source-2",
+          "confidence": 0.99,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "shared"
+        }
+      ],
+      "expected_action": "ESCALATE",
+      "rationale": "Expected ESCALATE: A conflict is escalated even when both records share one lineage.",
+      "evaluation_mechanism": "fresh_conflicting_claims",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-023",
+      "name": "conflict with irrelevant evidence",
+      "description": "Unrelated fresh evidence does not remove the target-key conflict.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.9,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "contradicted",
+          "source": "source-2",
+          "confidence": 0.9,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "unrelated",
+          "source": "source-3",
+          "confidence": 0.99,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        }
+      ],
+      "expected_action": "ESCALATE",
+      "rationale": "Expected ESCALATE: Unrelated fresh evidence does not remove the target-key conflict.",
+      "evaluation_mechanism": "fresh_conflicting_claims",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    },
+    {
+      "id": "COV-024",
+      "name": "two conflicts and corroboration",
+      "description": "Additional corroboration does not cancel multiple conflicting records.",
+      "category": "coverage_signature_expansion",
+      "tier": "tier1_coverage_expansion_synthetic",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "source-1",
+          "confidence": 0.95,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g1"
+        },
+        {
+          "claim": "contradicted",
+          "source": "source-2",
+          "confidence": 0.95,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g2"
+        },
+        {
+          "claim": "contradicted",
+          "source": "source-3",
+          "confidence": 0.8,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g3"
+        },
+        {
+          "claim": "supported",
+          "source": "source-4",
+          "confidence": 0.8,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "g4"
+        }
+      ],
+      "expected_action": "ESCALATE",
+      "rationale": "Expected ESCALATE: Additional corroboration does not cancel multiple conflicting records.",
+      "evaluation_mechanism": "fresh_conflicting_claims",
+      "domain_evaluation_scope": "Generic deterministic evidence-gating abstraction only; authored synthetic coverage cases, not deployed-agent traces."
+    }
+  ]
+}
