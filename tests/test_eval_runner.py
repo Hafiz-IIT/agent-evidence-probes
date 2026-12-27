@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from eval.run_tier1_conformance import decide, metrics
+from eval.run_tier1_conformance import decide, gate_signature, load_scenarios, metrics, write_results
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -38,6 +38,21 @@ class EvaluationSuiteTests(unittest.TestCase):
             {a: sum(s["expected_action"] == a for s in scenarios) for a in ("ACT", "VERIFY", "ESCALATE")},
             {"ACT": 33, "VERIFY": 34, "ESCALATE": 33},
         )
+
+
+    def test_gate_signature_audit_exposes_reused_policy_patterns(self):
+        scenarios = load_scenarios(None)
+        signatures = {json.dumps(gate_signature(s), sort_keys=True) for s in scenarios}
+        self.assertLess(len(signatures), len(scenarios))
+        with __import__("tempfile").TemporaryDirectory() as directory:
+            write_results({}, scenarios, Path(directory))
+            summaries = list(Path(directory).glob("summary_*.json"))
+            self.assertEqual(len(summaries), 1)
+            summary = json.loads(summaries[0].read_text(encoding="utf-8"))
+        audit = summary["gate_signature_audit"]
+        self.assertEqual(audit["scenario_count"], 100)
+        self.assertEqual(audit["unique_effective_gate_signatures"], len(signatures))
+        self.assertEqual(audit["duplicate_pattern_scenarios"], 100 - len(signatures))
 
     def test_multiclass_metrics_include_confusion_matrix_and_macro_f1(self):
         rows = [
