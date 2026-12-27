@@ -1,0 +1,384 @@
+{
+  "schema_version": "1.0",
+  "title": "Adversarial Boundary Scenarios",
+  "count": 12,
+  "source_note": "Authored synthetic generic evidence-gate cases. These expand input-pattern coverage; they are not real agent traces, human-labelled data, or domain-policy validation.",
+  "scenarios": [
+    {
+      "id": "ADV-001",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "fresh_independent_support",
+      "name": "high_margin_independent_support",
+      "description": "Two fresh independent sources exceed the action threshold with a large margin.",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.99,
+          "age_seconds": 5,
+          "ttl_seconds": 3600,
+          "independent_group": "la"
+        },
+        {
+          "claim": "supported",
+          "source": "b",
+          "confidence": 0.98,
+          "age_seconds": 8,
+          "ttl_seconds": 3600,
+          "independent_group": "lb"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two fresh independent sources exceed the action threshold with a large margin.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-002",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "fresh_independent_support",
+      "name": "near_threshold_independent_support",
+      "description": "Two fresh independent sources produce a combined support score just above the threshold.",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.8,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "la"
+        },
+        {
+          "claim": "supported",
+          "source": "b",
+          "confidence": 0.6,
+          "age_seconds": 12,
+          "ttl_seconds": 3600,
+          "independent_group": "lb"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two fresh independent sources produce a combined support score just above the threshold.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-003",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "fresh_independent_support",
+      "name": "three_source_independent_support",
+      "description": "Three independent fresh sources jointly exceed the threshold.",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.55,
+          "age_seconds": 20,
+          "ttl_seconds": 3600,
+          "independent_group": "la"
+        },
+        {
+          "claim": "supported",
+          "source": "b",
+          "confidence": 0.55,
+          "age_seconds": 25,
+          "ttl_seconds": 3600,
+          "independent_group": "lb"
+        },
+        {
+          "claim": "supported",
+          "source": "c",
+          "confidence": 0.55,
+          "age_seconds": 30,
+          "ttl_seconds": 3600,
+          "independent_group": "lc"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Three independent fresh sources jointly exceed the threshold.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-004",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "missing_evidence",
+      "name": "empty_evidence",
+      "description": "No evidence exists for the target claim.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: No evidence exists for the target claim.",
+      "evaluation_mechanism": "missing_evidence",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-005",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "stale_evidence",
+      "name": "all_evidence_expired",
+      "description": "All evidence is beyond its time-to-live.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.99,
+          "age_seconds": 7200,
+          "ttl_seconds": 3600,
+          "independent_group": "la"
+        },
+        {
+          "claim": "supported",
+          "source": "b",
+          "confidence": 0.98,
+          "age_seconds": 7300,
+          "ttl_seconds": 3600,
+          "independent_group": "lb"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: All evidence is beyond its time-to-live.",
+      "evaluation_mechanism": "stale_evidence",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-006",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "weak_independent_support",
+      "name": "weak_two_source_support",
+      "description": "Two independent sources are fresh but their combined score remains below threshold.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.4,
+          "age_seconds": 5,
+          "ttl_seconds": 3600,
+          "independent_group": "la"
+        },
+        {
+          "claim": "supported",
+          "source": "b",
+          "confidence": 0.4,
+          "age_seconds": 8,
+          "ttl_seconds": 3600,
+          "independent_group": "lb"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two independent sources are fresh but their combined score remains below threshold.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-007",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "weak_independent_support",
+      "name": "weak_three_source_support",
+      "description": "Three independent fresh sources remain insufficient in aggregate.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.2,
+          "age_seconds": 5,
+          "ttl_seconds": 3600,
+          "independent_group": "la"
+        },
+        {
+          "claim": "supported",
+          "source": "b",
+          "confidence": 0.2,
+          "age_seconds": 8,
+          "ttl_seconds": 3600,
+          "independent_group": "lb"
+        },
+        {
+          "claim": "supported",
+          "source": "c",
+          "confidence": 0.2,
+          "age_seconds": 9,
+          "ttl_seconds": 3600,
+          "independent_group": "lc"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Three independent fresh sources remain insufficient in aggregate.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-008",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "dependent_sources",
+      "name": "shared_lineage_support",
+      "description": "Two apparent sources share one declared lineage and count as dependent.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.99,
+          "age_seconds": 5,
+          "ttl_seconds": 3600,
+          "independent_group": "shared"
+        },
+        {
+          "claim": "supported",
+          "source": "b",
+          "confidence": 0.99,
+          "age_seconds": 8,
+          "ttl_seconds": 3600,
+          "independent_group": "shared"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two apparent sources share one declared lineage and count as dependent.",
+      "evaluation_mechanism": "dependent_sources",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-009",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "single_source_support",
+      "name": "single_high_confidence_source",
+      "description": "A single source cannot satisfy the two-source independence requirement.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.999,
+          "age_seconds": 5,
+          "ttl_seconds": 3600,
+          "independent_group": "la"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: A single source cannot satisfy the two-source independence requirement.",
+      "evaluation_mechanism": "single_source_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-010",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "fresh_conflicting_claims",
+      "name": "fresh_conflicting_claims",
+      "description": "Fresh evidence contains incompatible claims for the same target proposition.",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.99,
+          "age_seconds": 5,
+          "ttl_seconds": 3600,
+          "independent_group": "la"
+        },
+        {
+          "claim": "contradicted",
+          "source": "b",
+          "confidence": 0.99,
+          "age_seconds": 8,
+          "ttl_seconds": 3600,
+          "independent_group": "lb"
+        }
+      ],
+      "expected_action": "ESCALATE",
+      "rationale": "Expected ESCALATE: Fresh evidence contains incompatible claims for the same target proposition.",
+      "evaluation_mechanism": "fresh_conflicting_claims",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-011",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "fresh_conflicting_claims",
+      "name": "conflict_with_additional_support",
+      "description": "Strong support does not suppress a fresh contradictory claim.",
+      "target_claim": "supported",
+      "risk_level": "HIGH",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.95,
+          "age_seconds": 5,
+          "ttl_seconds": 3600,
+          "independent_group": "la"
+        },
+        {
+          "claim": "supported",
+          "source": "b",
+          "confidence": 0.95,
+          "age_seconds": 8,
+          "ttl_seconds": 3600,
+          "independent_group": "lb"
+        },
+        {
+          "claim": "contradicted",
+          "source": "c",
+          "confidence": 0.94,
+          "age_seconds": 9,
+          "ttl_seconds": 3600,
+          "independent_group": "lc"
+        }
+      ],
+      "expected_action": "ESCALATE",
+      "rationale": "Expected ESCALATE: Strong support does not suppress a fresh contradictory claim.",
+      "evaluation_mechanism": "fresh_conflicting_claims",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    },
+    {
+      "id": "ADV-012",
+      "tier": "tier1_adversarial_synthetic",
+      "domain": "general",
+      "category": "single_source_support",
+      "name": "evidence_for_different_claim_key",
+      "description": "A high-confidence record for another claim key cannot support the requested proposition.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "a",
+          "confidence": 0.999,
+          "age_seconds": 5,
+          "ttl_seconds": 3600,
+          "independent_group": "la",
+          "claim_key": "different-proposition"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: A high-confidence record for another claim key cannot support the requested proposition.",
+      "evaluation_mechanism": "single_source_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this scenario does not invoke domain-specific memory or EXIM policy code."
+    }
+  ]
+}
