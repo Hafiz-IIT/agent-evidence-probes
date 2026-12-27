@@ -49,6 +49,7 @@ More evidence is not automatically better evidence. Repeated or correlated sourc
 - A saturating support heuristic that prevents duplicate evidence in one declared group from increasing the score
 - Explicit ACT / VERIFY / ESCALATE outcomes
 - Deterministic unit tests and CI
+- Tier 1 effective-gate signature audit: 5 unique signatures across 100 authored scenarios; this is not 100 distinct policy patterns or 100 independent observations
 
 ## Interpretation and limitations
 
