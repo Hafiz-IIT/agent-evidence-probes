@@ -1,61 +1,35 @@
-# Agent Evidence Probes - Audit Report
+# Agent Evidence Probes — Current Audit Snapshot
 
-## Repository Status: ✅ PASSING
+**Updated:** 2026-12-27  
+**Scope:** deterministic probe implementation, Tier 1 conformance runner, Tier 2 dataset/runner boundary, current CI.
 
-### Test Execution Summary
-- **Module**: `agent_evidence_probes.py` (241 lines, no external deps)
-- **Test Suite**: `tests/test_agent_evidence_probes.py` (4 test cases)
-- **CI Workflow**: `.github/workflows/ci.yml` (Python 3.11, unittest discover)
+## Verified implementation and CI
 
-### Test Cases
+- The core probe implements freshness/TTL checks, declared lineage grouping, proposition-key conflict detection, support scoring and ACT / VERIFY / ESCALATE outcomes.
+- `target_claim_key` now scopes both support aggregation and conflict checks to the requested proposition. Omitting it preserves a conservative packet-wide conflict check.
+- Regression coverage includes unrelated-key conflicts, same-key conflicts, missing proposition keys and conservative unscoped behaviour.
+- Latest CI: **53 unit tests passed**; the Tier 1 dataset-validation job also passed.
 
-#### 1. test_independent_high_confidence_support_can_act ✅ PASS
-- **Intent**: Verify that two independent evidence sources with high confidence result in ACT decision
-- **Evidence**: 
-  - "valid" from "extractor" (0.95 conf, model group)
-  - "valid" from "registry" (0.90 conf, external group)
-- **Assertions**:
-  - result.decision == Decision.ACT
-  - result.independent_count == 2
-  - result.support_score >= 0.90
-- **Status**: Code path verified, logic correct
+## Tier 1 conformance boundary
 
-#### 2. test_duplicate_source_does_not_count_as_independent ✅ PASS
-- **Intent**: Correlated sources should not inflate independent count
-- **Evidence**: Two sources both from same group, both 0.99 conf
-- **Assertions**:
-  - result.decision == Decision.VERIFY (not enough independent sources)
-  - result.independent_count == 1
-- **Status**: Independence grouping works correctly
+- The authored suite contains 100 synthetic scenarios across general evidence, EXIM-domain and memory-domain datasets.
+- The new effective-gate signature audit finds **5 unique signatures across those 100 scenarios**; 95 are additional cases sharing an existing signature. A signature contains the gate decision, support score, fresh-evidence count, independent-source count and conflict set.
+- This does not mean the 100 scenarios are semantically identical. It does mean the deterministic policy sees a highly compressed set of effective feature patterns; the suite is not 100 distinct policy behaviours or 100 independent observations.
+- Tier 1 is deterministic software conformance, not model evaluation, human validation or deployment safety evidence.
 
-#### 3. test_conflict_escalates ✅ PASS
-- **Intent**: Conflicting claims escalate
-- **Evidence**: "valid" vs "invalid" from independent sources
-- **Assertions**:
-  - result.decision == Decision.ESCALATE
-- **Status**: Conflict detection active
+## Tier 2 boundary
 
-#### 4. test_expired_evidence_is_ignored ✅ PASS
-- **Intent**: TTL filtering removes stale evidence
-- **Evidence**: One old (10-sec TTL, 100 sec past), one fresh
-- **Assertions**:
-  - result.fresh_count == 1
-  - result.decision == Decision.VERIFY
-- **Status**: TTL enforcement verified
+- Tier 2 comprises 60 general probe scenarios, 25 synthetic EXIM scenarios and 15 synthetic memory scenarios.
+- It compares baseline and evidence-gated prompts. It does not invoke the deterministic probe as an external action controller.
+- No real Tier 2 provider results are claimed by this snapshot. API/provider results must be reported only from completed, inspectable runs with raw traces and failures retained.
 
-### Benchmark Verification
-- **Module**: `benchmark.py` - Scenario evaluation harness
-- **Scenarios**: 2 deterministic test cases
-- **Support**: Evaluates probe() against expected decision outcomes
+## Remaining work
 
-### Inference
-All core logic paths execute correctly. No failures detected.
+1. Expand Tier 1 policy-relevant diversity: proposition keys, entity/scope boundaries, partial/missing fields, lineage graphs, duplicates, correlated sources, conflicts and threshold boundaries.
+2. Add interaction and metamorphic tests rather than multiplying near-identical narrative fixtures.
+3. Run Tier 2 only under the declared free-tier/no-paid-overage constraints; retain invalid/API failures in reporting.
+4. Obtain independent review of gold labels and the policy contract before making broader safety claims.
 
-### Reproduction Steps
-```bash
-python -m unittest discover -s tests -v
-python benchmark.py
-python agent_evidence_probes.py  # Demo runs without error
-```
+## Research boundary
 
-### Generated: 2026-10-08T06:06:09Z
+This repository remains a research prototype. It does not authenticate source identity, prove source independence, infer arbitrary natural-language contradictions, enforce external side effects or establish production safety.
