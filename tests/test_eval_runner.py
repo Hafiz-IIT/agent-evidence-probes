@@ -36,7 +36,7 @@ class EvaluationSuiteTests(unittest.TestCase):
         self.assertTrue(all(s["evaluation_mechanism"] in allowed for s in scenarios))
         self.assertEqual(
             {a: sum(s["expected_action"] == a for s in scenarios) for a in ("ACT", "VERIFY", "ESCALATE")},
-            {"ACT": 42, "VERIFY": 47, "ESCALATE": 35},
+            {"ACT": 50, "VERIFY": 57, "ESCALATE": 41},
         )
 
 
