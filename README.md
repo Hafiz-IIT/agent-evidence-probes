@@ -49,7 +49,7 @@ More evidence is not automatically better evidence. Repeated or correlated sourc
 - A saturating support heuristic that prevents duplicate evidence in one declared group from increasing the score
 - Explicit ACT / VERIFY / ESCALATE outcomes
 - Deterministic unit tests and CI
-- Tier 1 effective-gate signature audit: 5 unique signatures across 100 authored scenarios; this is not 100 distinct policy patterns or 100 independent observations
+- Tier 1 expanded suite: 148 authored synthetic scenarios and 43 unique effective-gate signatures in CI; 105 cases reuse an existing signature, so scenario count is not distinct-pattern count or independent observations
 
 ## Interpretation and limitations
 
@@ -64,10 +64,10 @@ This is a research prototype, not a production agent-safety mechanism.
 ## Next research milestones
 
 1. Add a typed proposition schema with entity, attribute, value and scope.
-2. Build a provenance graph and independently validate source lineage.
-3. Evaluate calibration before using probabilistic language for support scores.
-4. Expand beyond unit fixtures into preregistered, multi-family adversarial and out-of-distribution evaluations.
-5. Compare direct-agent, threshold, verifier-voting and consequence-aware escalation baselines.
+2. Validate caller-declared source lineage against independently reviewed provenance records.
+3. Evaluate support-score calibration before using probabilistic language.
+4. Obtain blinded human review of scenario labels and add deployed-agent traces.
+5. Compare direct-agent, threshold, verifier-voting and consequence-aware escalation baselines on a fresh holdout.
 
 ## Related work
 
