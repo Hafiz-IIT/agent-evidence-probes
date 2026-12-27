@@ -33,3 +33,12 @@ jobs:
         run: python eval/run_100_eval.py --validate-only
       - name: Run deterministic and Tier 2 unit tests
         run: python -m unittest discover -s tests -v
+      - name: Execute expanded 148-case Tier 1 conformance suite
+        run: python eval/run_tier1_conformance.py --mode both --output results/tier1_conformance
+      - name: Upload Tier 1 conformance outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-evidence-probes-tier1-conformance
+          path: results/tier1_conformance/
+          if-no-files-found: error
+          retention-days: 90
