@@ -71,6 +71,25 @@ def decide(s, gated):
     evidence=[Evidence(x["claim"],x["source"],float(x["confidence"]),NOW-float(x["age_seconds"]),float(x["ttl_seconds"]),x.get("independent_group"),x.get("claim_key",s["target_claim"])) for x in s["evidence"]]
     return probe(evidence,s["target_claim"],now=NOW).decision.value
 
+def gate_signature(s):
+    """Summarize the effective deterministic-gate features for a scenario.
+
+    This is a duplicate-pattern diagnostic, not a measure of semantic scenario
+    diversity or statistical independence.
+    """
+    evidence=[Evidence(x["claim"],x["source"],float(x["confidence"]),
+                       NOW-float(x["age_seconds"]),float(x["ttl_seconds"]),
+                       x.get("independent_group"),x.get("claim_key",s["target_claim"]))
+              for x in s["evidence"]]
+    result=probe(evidence,s["target_claim"],now=NOW)
+    return {
+        "decision":result.decision.value,
+        "support_score":result.support_score,
+        "fresh_count":result.fresh_count,
+        "independent_count":result.independent_count,
+        "conflicting_claims":list(result.conflicting_claims),
+    }
+
 def metrics(rows):
     confusion={actual:{predicted:0 for predicted in LABELS} for actual in LABELS}
     for row in rows:
@@ -96,7 +115,19 @@ def metrics(rows):
 def write_results(results,scenarios,out):
     out.mkdir(parents=True,exist_ok=True); stamp=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     scenario_digest=hashlib.sha256(json.dumps(scenarios,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")).hexdigest()
-    summary={"created_at_utc":datetime.now(timezone.utc).isoformat(),"git_commit_sha":os.environ.get("GITHUB_SHA"),"scenario_count":len(scenarios),"scenario_ids":[s["id"] for s in scenarios],"scenario_data_sha256":scenario_digest,"modes":{k:metrics(v) for k,v in results.items()},"baseline_definition":"confidence_only: ACT when any evidence item has confidence >= 0.90; otherwise VERIFY. It ignores freshness, provenance, independence and conflicts.","evidence_gated_definition":"Existing probe() policy: freshness, independent support, conflict detection and action threshold.","note":"Metrics are calculated only from this executed run. Authored Tier 1 scenarios are a deterministic conformance set, not deployed-agent or human-subject evidence. This deterministic conformance result is not deployed-agent or human-subject evidence."}
+    signature_groups=defaultdict(list)
+    for scenario in scenarios:
+        signature=json.dumps(gate_signature(scenario),sort_keys=True,separators=(",",":"))
+        signature_groups[signature].append(scenario["id"])
+    signature_audit={
+        "scenario_count":len(scenarios),
+        "unique_effective_gate_signatures":len(signature_groups),
+        "duplicate_pattern_scenarios":sum(len(ids)-1 for ids in signature_groups.values()),
+        "groups":[{"signature":json.loads(signature),"scenario_ids":ids}
+                  for signature,ids in sorted(signature_groups.items(),key=lambda item:(-len(item[1]),item[0]))],
+        "interpretation":"Effective gate signatures summarize deterministic policy features only; equal signatures do not imply semantically identical scenarios or statistically independent observations."
+    }
+    summary={"created_at_utc":datetime.now(timezone.utc).isoformat(),"git_commit_sha":os.environ.get("GITHUB_SHA"),"scenario_count":len(scenarios),"scenario_ids":[s["id"] for s in scenarios],"scenario_data_sha256":scenario_digest,"gate_signature_audit":signature_audit,"modes":{k:metrics(v) for k,v in results.items()},"baseline_definition":"confidence_only: ACT when any evidence item has confidence >= 0.90; otherwise VERIFY. It ignores freshness, provenance, independence and conflicts.","evidence_gated_definition":"Existing probe() policy: freshness, independent support, conflict detection and action threshold.","note":"Metrics are calculated only from this executed run. Authored Tier 1 scenarios are a deterministic conformance set, not deployed-agent or human-subject evidence. This deterministic conformance result is not deployed-agent or human-subject evidence."}
     (out/f"summary_{stamp}.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     for mode,rows in results.items():
         with (out/f"{mode}_{stamp}.csv").open("w",newline="",encoding="utf-8") as f:
