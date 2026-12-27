@@ -84,18 +84,23 @@ def _normalized_confidence(value: float) -> float:
     return value
 
 
-def detect_conflicts(evidence: Sequence[Evidence]) -> tuple[str, ...]:
+def detect_conflicts(evidence: Sequence[Evidence], *, target_claim_key: str | None = None) -> tuple[str, ...]:
     if not isinstance(evidence, Sequence) or isinstance(evidence, (str, bytes)):
         raise ValueError("evidence must be a sequence of Evidence values")
     if any(not isinstance(item, Evidence) for item in evidence):
         raise ValueError("evidence must contain only Evidence values")
-    # Different propositions are not contradictions. Only compare claims that
-    # explicitly share a caller-defined claim key.
+    if target_claim_key is not None and (not isinstance(target_claim_key, str) or not target_claim_key.strip()):
+        raise ValueError("target_claim_key must be non-empty when supplied")
+    # Different propositions are not contradictions. When a target key is
+    # supplied, conflicts outside that proposition are irrelevant to this probe.
+    target_key = target_claim_key.strip().casefold() if target_claim_key is not None else None
     by_claim_key: dict[str, set[str]] = {}
     for item in evidence:
         if item.claim_key is None:
             continue
         key = item.claim_key.strip().casefold()
+        if target_key is not None and key != target_key:
+            continue
         by_claim_key.setdefault(key, set()).add(item.claim.strip().casefold())
     conflicts = {
         f"{key}:{claim}"
@@ -135,7 +140,13 @@ def _dependency_roots(evidence: Sequence[Evidence]) -> dict[str, str]:
     return {source: find(source) for source in list(parent)}
 
 
-def support_score(evidence: Iterable[Evidence], target_claim: str, now: float | None = None) -> float:
+def support_score(
+    evidence: Iterable[Evidence],
+    target_claim: str,
+    now: float | None = None,
+    *,
+    target_claim_key: str | None = None,
+) -> float:
     if not isinstance(target_claim, str) or not target_claim.strip():
         raise ValueError("target_claim must be a non-empty string")
     now = _finite("now", time.time() if now is None else now)
@@ -143,7 +154,15 @@ def support_score(evidence: Iterable[Evidence], target_claim: str, now: float | 
     if any(not isinstance(item, Evidence) for item in rows):
         raise ValueError("evidence must contain only Evidence values")
     target = target_claim.strip().casefold()
-    usable = [e for e in rows if e.is_fresh(now) and e.claim.strip().casefold() == target]
+    if target_claim_key is not None and (not isinstance(target_claim_key, str) or not target_claim_key.strip()):
+        raise ValueError("target_claim_key must be non-empty when supplied")
+    target_key = target_claim_key.strip().casefold() if target_claim_key is not None else None
+    usable = [
+        e for e in rows
+        if e.is_fresh(now)
+        and e.claim.strip().casefold() == target
+        and (target_key is None or (e.claim_key is not None and e.claim_key.strip().casefold() == target_key))
+    ]
     if not usable:
         return 0.0
     roots = _dependency_roots([e for e in rows if e.is_fresh(now)])
@@ -164,6 +183,7 @@ def probe(
     act_threshold: float = 0.90,
     min_independent_sources: int = 2,
     now: float | None = None,
+    target_claim_key: str | None = None,
 ) -> ProbeResult:
     if not isinstance(evidence, Sequence) or isinstance(evidence, (str, bytes)):
         raise ValueError("evidence must be a sequence of Evidence values")
@@ -176,13 +196,20 @@ def probe(
         raise ValueError("act_threshold must be between 0 and 1")
     if isinstance(min_independent_sources, bool) or not isinstance(min_independent_sources, int) or min_independent_sources < 1:
         raise ValueError("min_independent_sources must be a positive integer")
+    if target_claim_key is not None and (not isinstance(target_claim_key, str) or not target_claim_key.strip()):
+        raise ValueError("target_claim_key must be non-empty when supplied")
+    target_key = target_claim_key.strip().casefold() if target_claim_key is not None else None
     now = _finite("now", time.time() if now is None else now)
     fresh = [e for e in evidence if e.is_fresh(now)]
-    matching = [e for e in fresh if e.claim.strip().casefold() == target_claim.strip().casefold()]
+    matching = [
+        e for e in fresh
+        if e.claim.strip().casefold() == target_claim.strip().casefold()
+        and (target_key is None or (e.claim_key is not None and e.claim_key.strip().casefold() == target_key))
+    ]
     roots = _dependency_roots(fresh)
     groups = {roots[e.source] for e in matching}
-    conflicts = detect_conflicts(fresh)
-    score = support_score(fresh, target_claim, now)
+    conflicts = detect_conflicts(fresh, target_claim_key=target_key)
+    score = support_score(fresh, target_claim, now, target_claim_key=target_key)
 
     reasons: list[str] = []
     if conflicts: reasons.append("fresh evidence contains conflicting claims")
