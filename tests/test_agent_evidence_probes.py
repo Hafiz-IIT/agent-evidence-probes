@@ -41,6 +41,25 @@ class EvidenceProbeTests(unittest.TestCase):
             "uncalibrated_noisy_or_heuristic_not_a_probability",
         )
 
+    def test_group_label_cannot_collide_with_another_source_identifier(self):
+        evidence = [
+            Evidence("valid", "source-a", 0.95, self.now, independent_group="shared"),
+            Evidence("valid", "shared", 0.95, self.now, independent_group="independent"),
+        ]
+        result = probe(evidence, "valid", now=self.now)
+        self.assertEqual(result.independent_count, 2)
+        self.assertEqual(result.decision, Decision.ACT)
+
+    def test_evidence_order_does_not_change_probe_result(self):
+        evidence = [
+            Evidence("valid", "extractor", 0.95, self.now, derived_from=("registry-root",)),
+            Evidence("valid", "verifier", 0.90, self.now, derived_from=("extractor",)),
+            Evidence("valid", "independent", 0.92, self.now, independent_group="external"),
+        ]
+        forward = probe(evidence, "valid", now=self.now)
+        reverse = probe(list(reversed(evidence)), "valid", now=self.now)
+        self.assertEqual(forward, reverse)
+
     def test_source_cannot_depend_on_itself(self):
         with self.assertRaises(ValueError):
             Evidence("valid", "source-a", 0.9, self.now, derived_from=("source-a",))
