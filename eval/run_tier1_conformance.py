@@ -2,6 +2,7 @@
 """Deterministic Tier 1 conformance runner; no model API calls are made."""
 from __future__ import annotations
 import argparse, csv, hashlib, json, math, os, sys
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
