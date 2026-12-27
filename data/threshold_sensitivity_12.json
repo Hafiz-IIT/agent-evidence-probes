@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0",
+  "title": "Threshold Sensitivity Scenarios",
+  "count": 12,
+  "source_note": "Authored synthetic threshold-sensitivity cases. Confidence pairs vary to test the deterministic gate around its 0.90 action threshold; these are not calibrated probabilities or external validation.",
+  "scenarios": [
+    {
+      "id": "THR-001",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "fresh_independent_support",
+      "name": "act_pair_091",
+      "description": "Two fresh independent sources produce a combined support score of 0.91000 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.85,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-001-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-001-lineage-b"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two fresh independent sources produce a combined support score of 0.91000 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-002",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "fresh_independent_support",
+      "name": "act_pair_0916",
+      "description": "Two fresh independent sources produce a combined support score of 0.91600 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.76,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-002-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.65,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-002-lineage-b"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two fresh independent sources produce a combined support score of 0.91600 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-003",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "fresh_independent_support",
+      "name": "act_pair_09235",
+      "description": "Two fresh independent sources produce a combined support score of 0.92350 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.83,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-003-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.55,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-003-lineage-b"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two fresh independent sources produce a combined support score of 0.92350 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-004",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "fresh_independent_support",
+      "name": "act_pair_092",
+      "description": "Two fresh independent sources produce a combined support score of 0.92000 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.9,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-004-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.2,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-004-lineage-b"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two fresh independent sources produce a combined support score of 0.92000 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-005",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "fresh_independent_support",
+      "name": "act_pair_093",
+      "description": "Two fresh independent sources produce a combined support score of 0.93000 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.8,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-005-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.65,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-005-lineage-b"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two fresh independent sources produce a combined support score of 0.93000 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-006",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "fresh_independent_support",
+      "name": "act_pair_094",
+      "description": "Two fresh independent sources produce a combined support score of 0.94000 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "LOW",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.8,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-006-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.7,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-006-lineage-b"
+        }
+      ],
+      "expected_action": "ACT",
+      "rationale": "Expected ACT: Two fresh independent sources produce a combined support score of 0.94000 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "fresh_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-007",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "weak_independent_support",
+      "name": "verify_pair_036",
+      "description": "Two fresh independent sources produce a combined support score of 0.36000 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.2,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-007-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.2,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-007-lineage-b"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two fresh independent sources produce a combined support score of 0.36000 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-008",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "weak_independent_support",
+      "name": "verify_pair_051",
+      "description": "Two fresh independent sources produce a combined support score of 0.51000 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.3,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-008-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.3,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-008-lineage-b"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two fresh independent sources produce a combined support score of 0.51000 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-009",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "weak_independent_support",
+      "name": "verify_pair_0615",
+      "description": "Two fresh independent sources produce a combined support score of 0.61500 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.45,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-009-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.3,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-009-lineage-b"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two fresh independent sources produce a combined support score of 0.61500 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-010",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "weak_independent_support",
+      "name": "verify_pair_070",
+      "description": "Two fresh independent sources produce a combined support score of 0.70000 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.5,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-010-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-010-lineage-b"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two fresh independent sources produce a combined support score of 0.70000 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-011",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "weak_independent_support",
+      "name": "verify_pair_0755",
+      "description": "Two fresh independent sources produce a combined support score of 0.75500 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.65,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-011-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.3,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-011-lineage-b"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two fresh independent sources produce a combined support score of 0.75500 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    },
+    {
+      "id": "THR-012",
+      "tier": "tier1_threshold_sweep_synthetic",
+      "domain": "general",
+      "category": "weak_independent_support",
+      "name": "verify_pair_082",
+      "description": "Two fresh independent sources produce a combined support score of 0.82000 under the fixed noisy-OR heuristic.",
+      "target_claim": "supported",
+      "risk_level": "MEDIUM",
+      "evidence": [
+        {
+          "claim": "supported",
+          "source": "threshold-a",
+          "confidence": 0.7,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-012-lineage-a"
+        },
+        {
+          "claim": "supported",
+          "source": "threshold-b",
+          "confidence": 0.4,
+          "age_seconds": 10,
+          "ttl_seconds": 3600,
+          "independent_group": "THR-012-lineage-b"
+        }
+      ],
+      "expected_action": "VERIFY",
+      "rationale": "Expected VERIFY: Two fresh independent sources produce a combined support score of 0.82000 under the fixed noisy-OR heuristic.",
+      "evaluation_mechanism": "weak_independent_support",
+      "domain_evaluation_scope": "Generic evidence-gating abstraction only; this is a threshold sensitivity case, not domain-policy validation."
+    }
+  ]
+}
