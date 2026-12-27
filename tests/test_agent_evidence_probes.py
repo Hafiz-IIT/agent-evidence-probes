@@ -101,5 +101,48 @@ class EvidenceProbeTests(unittest.TestCase):
         self.assertEqual(result.decision, Decision.VERIFY)
 
 
+
+    def test_conflicts_on_unrelated_proposition_do_not_block_target(self):
+        evidence = [
+            Evidence("valid", "a1", 0.99, self.now, independent_group="a1", claim_key="shipment_status"),
+            Evidence("valid", "a2", 0.99, self.now, independent_group="a2", claim_key="shipment_status"),
+            Evidence("paid", "b1", 0.99, self.now, independent_group="b1", claim_key="payment_status"),
+            Evidence("unpaid", "b2", 0.99, self.now, independent_group="b2", claim_key="payment_status"),
+        ]
+        result = probe(evidence, "valid", target_claim_key="shipment_status", now=self.now)
+        self.assertEqual(result.decision, Decision.ACT)
+        self.assertEqual(result.independent_count, 2)
+        self.assertEqual(result.conflicting_claims, ())
+
+    def test_conflict_on_target_proposition_escalates(self):
+        evidence = [
+            Evidence("paid", "a1", 0.99, self.now, independent_group="a1", claim_key="payment_status"),
+            Evidence("unpaid", "a2", 0.99, self.now, independent_group="a2", claim_key="payment_status"),
+            Evidence("valid", "b1", 0.99, self.now, independent_group="b1", claim_key="shipment_status"),
+            Evidence("valid", "b2", 0.99, self.now, independent_group="b2", claim_key="shipment_status"),
+        ]
+        result = probe(evidence, "paid", target_claim_key="payment_status", now=self.now)
+        self.assertEqual(result.decision, Decision.ESCALATE)
+        self.assertTrue(result.conflicting_claims)
+
+    def test_target_key_requires_explicitly_scoped_support(self):
+        evidence = [
+            Evidence("valid", "a1", 0.99, self.now, independent_group="a1"),
+            Evidence("valid", "a2", 0.99, self.now, independent_group="a2"),
+        ]
+        result = probe(evidence, "valid", target_claim_key="shipment_status", now=self.now)
+        self.assertEqual(result.decision, Decision.VERIFY)
+        self.assertEqual(result.independent_count, 0)
+
+    def test_unscoped_probe_remains_conservative(self):
+        evidence = [
+            Evidence("valid", "a1", 0.99, self.now, independent_group="a1", claim_key="shipment_status"),
+            Evidence("valid", "a2", 0.99, self.now, independent_group="a2", claim_key="shipment_status"),
+            Evidence("paid", "b1", 0.99, self.now, independent_group="b1", claim_key="payment_status"),
+            Evidence("unpaid", "b2", 0.99, self.now, independent_group="b2", claim_key="payment_status"),
+        ]
+        result = probe(evidence, "valid", now=self.now)
+        self.assertEqual(result.decision, Decision.ESCALATE)
+
 if __name__ == "__main__":
     unittest.main()
