@@ -43,7 +43,7 @@ Evidence may now include `derived_from` source identifiers. The probe computes c
 
 ## Expanded default conformance suite
 
-The default Tier 1 runner now includes `data/adversarial_boundary_12.json` and `data/threshold_sensitivity_12.json` and `data/effective_gate_coverage_24.json` in addition to the original three datasets, for 148 authored synthetic scenarios. The added cases vary effective gate inputs across:
+The default Tier 1 runner now includes `data/adversarial_boundary_12.json`, `data/threshold_sensitivity_12.json`, and `data/effective_gate_coverage_24.json` in addition to the original three datasets, for 148 authored synthetic scenarios. The added cases vary effective gate inputs across:
 
 - high-margin, near-threshold, and three-source independent support;
 - empty and expired evidence;
@@ -66,9 +66,9 @@ python -m unittest discover -s tests -v
 
 ### Observed effective-pattern coverage
 
-The CI conformance audit for the 124-case suite recorded 25 unique effective gate signatures and 99 additional scenarios sharing an existing signature. The earlier 100-case suite had only five signatures. This is a measurable improvement in deterministic gate-input coverage, but substantial repetition remains. Equal signatures can still differ semantically; this count is not a measure of semantic coverage or independent observations. Further expansion should target new policy dimensions and failure mechanisms rather than merely adding more confidence combinations.
+The CI conformance audit for the 148-case suite (run [52154584013](https://github.com/Hafiz-IIT/agent-evidence-probes/actions/runs/52154584013)) recorded **43 unique effective gate signatures** and 105 additional scenarios sharing an existing signature. The earlier 100-case suite had five signatures; the 124-case suite had 25. The increase demonstrates broader deterministic policy-input coverage, but 105 cases still share an existing signature. Equal signatures can still differ semantically; this count is not a measure of semantic coverage or independent observations. Human review and deployed-agent traces remain outstanding.
 
 
-### Expanded effective-pattern coverage
+### Interpretation boundary
 
-The 148-case CI audit is expected to report more unique effective gate signatures than the earlier 124-case suite. The signature diagnostic is deterministic and policy-specific; it does not measure semantic diversity, label validity, statistical independence or real-agent generalization. The added cases specifically vary the gate's observable dimensions and are not a substitute for human-reviewed or deployed-agent traces.
+The signature diagnostic is deterministic and policy-specific; it does not measure semantic diversity, label validity, statistical independence or real-agent generalization. The added cases vary the gate's observable dimensions and are not a substitute for human-reviewed or deployed-agent traces.
