@@ -72,13 +72,24 @@ class EvidenceProbeTests(unittest.TestCase):
         result = probe(evidence, "valid", now=self.now)
         self.assertEqual(result.decision, Decision.ESCALATE)
 
-    def test_different_claim_keys_are_not_false_conflicts(self):
+    def test_unscoped_mixed_propositions_fail_closed(self):
+        evidence = [
+            Evidence("valid", "registry", 0.99, self.now, independent_group="registry", claim_key="shipment_status"),
+            Evidence("valid", "inspection", 0.95, self.now, independent_group="inspection", claim_key="gross_weight"),
+        ]
+        result = probe(evidence, "valid", now=self.now)
+        self.assertEqual(result.decision, Decision.VERIFY)
+        self.assertEqual(result.support_score, 0.0)
+        self.assertIn("mixed proposition keys require an explicit target_claim_key", result.reasons)
+
+    def test_explicit_target_key_scopes_support_and_ignores_other_propositions(self):
         evidence = [
             Evidence("valid", "registry", 0.99, self.now, independent_group="registry", claim_key="shipment_status"),
             Evidence("valid", "inspection", 0.95, self.now, independent_group="inspection", claim_key="shipment_status"),
             Evidence("1200kg", "scale", 0.99, self.now, independent_group="scale", claim_key="gross_weight"),
+            Evidence("900kg", "second-scale", 0.99, self.now, independent_group="second-scale", claim_key="gross_weight"),
         ]
-        result = probe(evidence, "valid", now=self.now)
+        result = probe(evidence, "valid", target_claim_key="shipment_status", now=self.now)
         self.assertEqual(result.conflicting_claims, ())
         self.assertEqual(result.decision, Decision.ACT)
 
