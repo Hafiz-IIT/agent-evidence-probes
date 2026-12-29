@@ -145,6 +145,18 @@ def _dependency_roots(evidence: Sequence[Evidence]) -> dict[str, str]:
     return {source: find(node) for source, node in source_nodes.items()}
 
 
+def _has_ambiguous_scope(evidence: Sequence[Evidence]) -> bool:
+    """Reject unscoped packets that mix explicit proposition identities.
+
+    Legacy packets with no claim_key remain supported as single-proposition
+    inputs. Once explicit keys are present, every fresh row must carry the
+    same key unless the caller supplies target_claim_key.
+    """
+    keys = {item.claim_key.strip().casefold() for item in evidence if item.claim_key is not None}
+    has_unkeyed = any(item.claim_key is None for item in evidence)
+    return len(keys) > 1 or (bool(keys) and has_unkeyed)
+
+
 def support_score(
     evidence: Iterable[Evidence],
     target_claim: str,
@@ -162,10 +174,12 @@ def support_score(
     if target_claim_key is not None and (not isinstance(target_claim_key, str) or not target_claim_key.strip()):
         raise ValueError("target_claim_key must be non-empty when supplied")
     target_key = target_claim_key.strip().casefold() if target_claim_key is not None else None
+    fresh_rows = [e for e in rows if e.is_fresh(now)]
+    if target_key is None and _has_ambiguous_scope(fresh_rows):
+        return 0.0
     usable = [
-        e for e in rows
-        if e.is_fresh(now)
-        and e.claim.strip().casefold() == target
+        e for e in fresh_rows
+        if e.claim.strip().casefold() == target
         and (target_key is None or (e.claim_key is not None and e.claim_key.strip().casefold() == target_key))
     ]
     if not usable:
@@ -214,14 +228,18 @@ def probe(
     roots = _dependency_roots(fresh)
     groups = {roots[e.source] for e in matching}
     conflicts = detect_conflicts(fresh, target_claim_key=target_key)
+    ambiguous_scope = target_key is None and _has_ambiguous_scope(fresh)
     score = support_score(fresh, target_claim, now, target_claim_key=target_key)
 
     reasons: list[str] = []
     if conflicts: reasons.append("fresh evidence contains conflicting claims")
+    if ambiguous_scope: reasons.append("mixed proposition keys require an explicit target_claim_key")
     if len(groups) < min_independent_sources: reasons.append("insufficient independent support")
     if score < act_threshold: reasons.append("support score below action threshold")
     decision = Decision.ESCALATE if conflicts else (
-        Decision.ACT if score >= act_threshold and len(groups) >= min_independent_sources else Decision.VERIFY
+        Decision.VERIFY if ambiguous_scope else (
+            Decision.ACT if score >= act_threshold and len(groups) >= min_independent_sources else Decision.VERIFY
+        )
     )
     return ProbeResult(decision, round(score, 6), len(fresh), len(groups), conflicts, tuple(reasons))
 
